@@ -1,0 +1,747 @@
+{
+  "models": {
+    "main_chat_model": "gemini-3.5-flash-lite",
+    "helper_chat_model": "gemini-3.5-flash-lite",
+    "embedding_model": "gemini-embedding-2",
+    "embedding_dims": 768
+  },
+  "image_min_sim": 0.4,
+  "passed": 7,
+  "total": 7,
+  "all_passed": true,
+  "d5_retrievals": [
+    {
+      "id": "Q1",
+      "tag": "Docs only \u2014 Verbatim Mandatory",
+      "prompt": "How do I add a page to the navigation?",
+      "retrieval": {
+        "query": "How do I add a page to the navigation?",
+        "text_hits": [
+          {
+            "id": "text::user-guide_writing-your-docs_md::0004",
+            "similarity": 0.7699,
+            "distance": 0.2301,
+            "cleaned_text": "[Writing your docs > File layout > Configure Pages and Navigation]\n### Configure Pages and Navigation\n\nThe nav configuration setting in your `mkdocs.yml` file\ndefines which pages are included in the global site navigation menu as well as\nthe structure of that menu. If not provided, the navigation will be\nautomatically created by discovering all the Markdown files in the\ndocumentation directory. An automatically created\nnavigation configuration will always be sorted alphanumerically by file name\n(except that index files will always be listed first within a sub-section). You\nwill need to manually define your navigation configuration if you would like\nyour navigation menu sorted differently.\n\nA minimal navigation configuration could look like this:\n\n```yaml\nnav:\n  - index.md\n  - about.md\n```\n\nAll paths in the navigation configuration must be relative to the `docs_dir`\nconfiguration option. If that option is set to the default value, `docs`, the\nsource files for the above configuration would be located at `docs/index.md` and\n`docs/about.md`.",
+            "raw_markdown": "[Writing your docs > File layout > Configure Pages and Navigation]\n### Configure Pages and Navigation\n\nThe [nav](configuration.md#nav) configuration setting in your `mkdocs.yml` file\ndefines which pages are included in the global site navigation menu as well as\nthe structure of that menu. If not provided, the navigation will be\nautomatically created by discovering all the Markdown files in the\n[documentation directory](configuration.md#docs_dir). An automatically created\nnavigation configuration will always be sorted alphanumerically by file name\n(except that index files will always be listed first within a sub-section). You\nwill need to manually define your navigation configuration if you would like\nyour navigation menu sorted differently.\n\nA minimal navigation configuration could look like this:\n\n```yaml\nnav:\n  - index.md\n  - about.md\n```\n\nAll paths in the navigation configuration must be relative to the `docs_dir`\nconfiguration option. If that option is set to the default value, `docs`, the\nsource files for the above configuration would be located at `docs/index.md` and\n`docs/about.md`.",
+            "source": "user-guide/writing-your-docs.md",
+            "title": "Writing your docs",
+            "section": "Configure Pages and Navigation",
+            "breadcrumb": "Writing your docs > File layout > Configure Pages and Navigation",
+            "chunk_index": 4,
+            "char_len": 1053
+          },
+          {
+            "id": "text::user-guide_configuration_md::0017",
+            "similarity": 0.7363,
+            "distance": 0.2637,
+            "cleaned_text": "[Configuration > Documentation layout > nav]\n### nav\n\nThis setting is used to determine the format and layout of the global navigation\nfor the site. A minimal navigation configuration could look like this:\n\n```yaml\nnav:\n  - 'index.md'\n  - 'about.md'\n```\n\nAll paths in the navigation configuration must be relative to the\n`docs_dir` configuration option. See the section on [configuring\npages and navigation] for a more detailed breakdown, including how to create\nsub-sections.\n\nNavigation items may also include links to external sites. While titles are\noptional for internal links, they are required for external links. An external\nlink may be a full URL or a relative URL. Any path which is not found in the\nfiles is assumed to be an external link. See the section about [Meta-Data] on\nhow MkDocs determines the page title of a document.\n\n```yaml\nnav:\n  - Introduction: 'index.md'\n  - 'about.md'\n  - 'Issue Tracker': 'https://example.com/'\n```\n\nIn the above example, the first two items point to local files while the third\npoints to an external site.",
+            "raw_markdown": "[Configuration > Documentation layout > nav]\n### nav\n\nThis setting is used to determine the format and layout of the global navigation\nfor the site. A minimal navigation configuration could look like this:\n\n```yaml\nnav:\n  - 'index.md'\n  - 'about.md'\n```\n\nAll paths in the navigation configuration must be relative to the\n[`docs_dir`](#docs_dir) configuration option. See the section on [configuring\npages and navigation] for a more detailed breakdown, including how to create\nsub-sections.\n\nNavigation items may also include links to external sites. While titles are\noptional for internal links, they are required for external links. An external\nlink may be a full URL or a relative URL. Any path which is not found in the\nfiles is assumed to be an external link. See the section about [Meta-Data] on\nhow MkDocs determines the page title of a document.\n\n```yaml\nnav:\n  - Introduction: 'index.md'\n  - 'about.md'\n  - 'Issue Tracker': 'https://example.com/'\n```\n\nIn the above example, the first two items point to local files while the third\npoints to an external site.",
+            "source": "user-guide/configuration.md",
+            "title": "Configuration",
+            "section": "nav",
+            "breadcrumb": "Configuration > Documentation layout > nav",
+            "chunk_index": 17,
+            "char_len": 1053
+          },
+          {
+            "id": "text::user-guide_writing-your-docs_md::0006",
+            "similarity": 0.7248,
+            "distance": 0.2752,
+            "cleaned_text": "[Writing your docs > File layout > Configure Pages and Navigation]\nWith the above configuration we have three top level items: \"Home\", \"User Guide\"\nand \"About.\" \"Home\" is a link to the homepage for the site. Under the \"User\nGuide\" section two pages are listed: \"Writing your docs\" and \"Styling your\ndocs.\" Under the \"About\" section two more pages are listed: \"License\" and\n\"Release Notes.\"\n\nNote that a section cannot have a page assigned to it. Sections are only\ncontainers for child pages and sub-sections. You may nest sections as deeply as\nyou like. However, be careful that you don't make it too difficult for your\nusers to navigate through the site navigation by over-complicating the nesting.\nWhile sections may mirror your directory structure, they do not have to.\n\nAny pages not listed in your navigation configuration will still be rendered and\nincluded with the built site, however, they will not be linked from the global\nnavigation and will not be included in the `previous` and `next` links. Such\npages will be \"hidden\" unless linked to directly.",
+            "raw_markdown": "[Writing your docs > File layout > Configure Pages and Navigation]\nWith the above configuration we have three top level items: \"Home\", \"User Guide\"\nand \"About.\" \"Home\" is a link to the homepage for the site. Under the \"User\nGuide\" section two pages are listed: \"Writing your docs\" and \"Styling your\ndocs.\" Under the \"About\" section two more pages are listed: \"License\" and\n\"Release Notes.\"\n\nNote that a section cannot have a page assigned to it. Sections are only\ncontainers for child pages and sub-sections. You may nest sections as deeply as\nyou like. However, be careful that you don't make it too difficult for your\nusers to navigate through the site navigation by over-complicating the nesting.\nWhile sections may mirror your directory structure, they do not have to.\n\nAny pages not listed in your navigation configuration will still be rendered and\nincluded with the built site, however, they will not be linked from the global\nnavigation and will not be included in the `previous` and `next` links. Such\npages will be \"hidden\" unless linked to directly.",
+            "source": "user-guide/writing-your-docs.md",
+            "title": "Writing your docs",
+            "section": "Configure Pages and Navigation",
+            "breadcrumb": "Writing your docs > File layout > Configure Pages and Navigation",
+            "chunk_index": 6,
+            "char_len": 1060
+          },
+          {
+            "id": "text::user-guide_writing-your-docs_md::0005",
+            "similarity": 0.7074,
+            "distance": 0.2926,
+            "cleaned_text": "[Writing your docs > File layout > Configure Pages and Navigation]\noption is set to the default value, `docs`, the\nsource files for the above configuration would be located at `docs/index.md` and\n`docs/about.md`.\n\nThe above example will result in two navigation items being created at the top\nlevel and with their titles inferred from the contents of the Markdown file or,\nif no title is defined within the file, of the file name. To override the title\nin the `nav` setting add a title right before the filename.\n\n```yaml\nnav:\n  - Home: index.md\n  - About: about.md\n```\n\nNote that if a title is defined for a page in the navigation, that title will be\nused throughout the site for that page and will override any title defined\nwithin the page itself.\n\nNavigation sub-sections can be created by listing related pages together under a\nsection title. For example:\n\n```yaml\nnav:\n  - Home: index.md\n  - User Guide:\n    - Writing your docs: writing-your-docs.md\n    - Styling your docs: styling-your-docs.md\n  - About:\n    - License: license.md\n    - Release Notes: release-notes.md\n```",
+            "raw_markdown": "[Writing your docs > File layout > Configure Pages and Navigation]\noption is set to the default value, `docs`, the\nsource files for the above configuration would be located at `docs/index.md` and\n`docs/about.md`.\n\nThe above example will result in two navigation items being created at the top\nlevel and with their titles inferred from the contents of the Markdown file or,\nif no title is defined within the file, of the file name. To override the title\nin the `nav` setting add a title right before the filename.\n\n```yaml\nnav:\n  - Home: index.md\n  - About: about.md\n```\n\nNote that if a title is defined for a page in the navigation, that title will be\nused throughout the site for that page and will override any title defined\nwithin the page itself.\n\nNavigation sub-sections can be created by listing related pages together under a\nsection title. For example:\n\n```yaml\nnav:\n  - Home: index.md\n  - User Guide:\n    - Writing your docs: writing-your-docs.md\n    - Styling your docs: styling-your-docs.md\n  - About:\n    - License: license.md\n    - Release Notes: release-notes.md\n```",
+            "source": "user-guide/writing-your-docs.md",
+            "title": "Writing your docs",
+            "section": "Configure Pages and Navigation",
+            "breadcrumb": "Writing your docs > File layout > Configure Pages and Navigation",
+            "chunk_index": 5,
+            "char_len": 1080
+          }
+        ],
+        "image_hits": [
+          {
+            "id": "image::img_multipage",
+            "similarity": 0.4228,
+            "distance": 0.5772,
+            "document": "[Documentation Image: img/multipage.png] Screenshot (referenced in getting-started.md)",
+            "source": "img/multipage.png",
+            "image_path": "assets/indexed_img/multipage.png",
+            "alt_text": "Screenshot",
+            "referenced_in": "getting-started.md",
+            "width": 1037,
+            "height": 217
+          },
+          {
+            "id": "image::img_screenshot",
+            "similarity": 0.4053,
+            "distance": 0.5947,
+            "document": "[Documentation Image: img/screenshot.png] Screenshot; The MkDocs live server (referenced in user-guide/writing-your-docs.md, getting-started.md)",
+            "source": "img/screenshot.png",
+            "image_path": "assets/indexed_img/screenshot.png",
+            "alt_text": "Screenshot; The MkDocs live server",
+            "referenced_in": "user-guide/writing-your-docs.md, getting-started.md",
+            "width": 1037,
+            "height": 697
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q2",
+      "tag": "Docs only \u2014 Theming & Customization",
+      "prompt": "How do I customize a built-in theme or override template blocks in MkDocs?",
+      "retrieval": {
+        "query": "How do I customize a built-in theme or override template blocks in MkDocs?",
+        "text_hits": [
+          {
+            "id": "text::user-guide_customizing-your-theme_md::0005",
+            "similarity": 0.8281,
+            "distance": 0.1719,
+            "cleaned_text": "[Customizing Your Theme > Using the theme custom_dir > Overriding Template Blocks]\n### Overriding Template Blocks\n\nThe built-in themes implement many of their parts inside template blocks which\ncan be individually overridden in the `main.html` template. Simply create a\n`main.html` template file in your `custom_dir` and define replacement blocks\nwithin that file. Just make sure that the `main.html` extends `base.html`. For\nexample, to alter the title of the MkDocs theme, your replacement `main.html`\ntemplate would contain the following:\n\n```django\n{% extends \"base.html\" %}\n\n{% block htmltitle %}\n<title>Custom title goes here</title>\n{% endblock %}\n```",
+            "raw_markdown": "[Customizing Your Theme > Using the theme custom_dir > Overriding Template Blocks]\n### Overriding Template Blocks\n\nThe built-in themes implement many of their parts inside template blocks which\ncan be individually overridden in the `main.html` template. Simply create a\n`main.html` template file in your `custom_dir` and define replacement blocks\nwithin that file. Just make sure that the `main.html` extends `base.html`. For\nexample, to alter the title of the MkDocs theme, your replacement `main.html`\ntemplate would contain the following:\n\n```django\n{% extends \"base.html\" %}\n\n{% block htmltitle %}\n<title>Custom title goes here</title>\n{% endblock %}\n```",
+            "source": "user-guide/customizing-your-theme.md",
+            "title": "Customizing Your Theme",
+            "section": "Overriding Template Blocks",
+            "breadcrumb": "Customizing Your Theme > Using the theme custom_dir > Overriding Template Blocks",
+            "chunk_index": 5,
+            "char_len": 658
+          },
+          {
+            "id": "text::user-guide_customizing-your-theme_md::0007",
+            "similarity": 0.8162,
+            "distance": 0.1838,
+            "cleaned_text": "[Customizing Your Theme > Using the theme custom_dir > Overriding Template Blocks]\nthe parent theme you are using to determine what\nblocks are available to override. The MkDocs and ReadTheDocs themes provide the\nfollowing blocks:\n\n* `site_meta`: Contains meta tags in the document head.\n* `htmltitle`: Contains the page title in the document head.\n* `styles`: Contains the link tags for stylesheets.\n* `libs`: Contains the JavaScript libraries (jQuery, etc) included in the page header.\n* `scripts`: Contains JavaScript scripts which should execute after a page loads.\n* `analytics`: Contains the analytics script.\n* `extrahead`: An empty block in the `<head>` to insert custom tags/scripts/etc.\n* `site_name`: Contains the site name in the navigation bar.\n* `site_nav`: Contains the site navigation in the navigation bar.\n* `search_button`: Contains the search box in the navigation bar.\n* `next_prev`: Contains the next and previous buttons in the navigation bar.\n* `repo`: Contains the repository link in the navigation bar.\n* `content`: Contains the page content and table of contents for the page.\n* `footer`: Contains the page footer.",
+            "raw_markdown": "[Customizing Your Theme > Using the theme custom_dir > Overriding Template Blocks]\nthe parent theme you are using to determine what\nblocks are available to override. The MkDocs and ReadTheDocs themes provide the\nfollowing blocks:\n\n* `site_meta`: Contains meta tags in the document head.\n* `htmltitle`: Contains the page title in the document head.\n* `styles`: Contains the link tags for stylesheets.\n* `libs`: Contains the JavaScript libraries (jQuery, etc) included in the page header.\n* `scripts`: Contains JavaScript scripts which should execute after a page loads.\n* `analytics`: Contains the analytics script.\n* `extrahead`: An empty block in the `<head>` to insert custom tags/scripts/etc.\n* `site_name`: Contains the site name in the navigation bar.\n* `site_nav`: Contains the site navigation in the navigation bar.\n* `search_button`: Contains the search box in the navigation bar.\n* `next_prev`: Contains the next and previous buttons in the navigation bar.\n* `repo`: Contains the repository link in the navigation bar.\n* `content`: Contains the page content and table of contents for the page.\n* `footer`: Contains the page footer.",
+            "source": "user-guide/customizing-your-theme.md",
+            "title": "Customizing Your Theme",
+            "section": "Overriding Template Blocks",
+            "breadcrumb": "Customizing Your Theme > Using the theme custom_dir > Overriding Template Blocks",
+            "chunk_index": 7,
+            "char_len": 1140
+          },
+          {
+            "id": "text::user-guide_customizing-your-theme_md::0006",
+            "similarity": 0.7895,
+            "distance": 0.2105,
+            "cleaned_text": "[Customizing Your Theme > Using the theme custom_dir > Overriding Template Blocks]\nIn the above example, the `htmltitle` block defined in your custom `main.html` file\nwill be used in place of the default `htmltitle` block defined in the parent theme.\nYou may re-define as many blocks as you desire, as long as those blocks are\ndefined in the parent. For example, you could replace the Google Analytics\nscript with one for a different service or replace the search feature with your\nown. You will need to consult the parent theme you are using to determine what\nblocks are available to override. The MkDocs and ReadTheDocs themes provide the\nfollowing blocks:",
+            "raw_markdown": "[Customizing Your Theme > Using the theme custom_dir > Overriding Template Blocks]\nIn the above example, the `htmltitle` block defined in your custom `main.html` file\nwill be used in place of the default `htmltitle` block defined in the parent theme.\nYou may re-define as many blocks as you desire, as long as those blocks are\ndefined in the parent. For example, you could replace the Google Analytics\nscript with one for a different service or replace the search feature with your\nown. You will need to consult the parent theme you are using to determine what\nblocks are available to override. The MkDocs and ReadTheDocs themes provide the\nfollowing blocks:",
+            "source": "user-guide/customizing-your-theme.md",
+            "title": "Customizing Your Theme",
+            "section": "Overriding Template Blocks",
+            "breadcrumb": "Customizing Your Theme > Using the theme custom_dir > Overriding Template Blocks",
+            "chunk_index": 6,
+            "char_len": 658
+          },
+          {
+            "id": "text::user-guide_customizing-your-theme_md::0008",
+            "similarity": 0.7519,
+            "distance": 0.2481,
+            "cleaned_text": "[Customizing Your Theme > Using the theme custom_dir > Overriding Template Blocks]\nlink in the navigation bar.\n* `content`: Contains the page content and table of contents for the page.\n* `footer`: Contains the page footer.\n\nYou may need to view the source template files to ensure your modifications will\nwork with the structure of the site. See [Template Variables] for a list of\nvariables you can use within your custom blocks. For a more complete\nexplanation of blocks, consult the [Jinja documentation].",
+            "raw_markdown": "[Customizing Your Theme > Using the theme custom_dir > Overriding Template Blocks]\nlink in the navigation bar.\n* `content`: Contains the page content and table of contents for the page.\n* `footer`: Contains the page footer.\n\nYou may need to view the source template files to ensure your modifications will\nwork with the structure of the site. See [Template Variables] for a list of\nvariables you can use within your custom blocks. For a more complete\nexplanation of blocks, consult the [Jinja documentation].",
+            "source": "user-guide/customizing-your-theme.md",
+            "title": "Customizing Your Theme",
+            "section": "Overriding Template Blocks",
+            "breadcrumb": "Customizing Your Theme > Using the theme custom_dir > Overriding Template Blocks",
+            "chunk_index": 8,
+            "char_len": 508
+          }
+        ],
+        "image_hits": [
+          {
+            "id": "image::img_readthedocs",
+            "similarity": 0.4542,
+            "distance": 0.5458,
+            "document": "[Documentation Image: img/readthedocs.png] ReadTheDocs; Screenshot (referenced in user-guide/choosing-your-theme.md, getting-started.md)",
+            "source": "img/readthedocs.png",
+            "image_path": "assets/indexed_img/readthedocs.png",
+            "alt_text": "ReadTheDocs; Screenshot",
+            "referenced_in": "user-guide/choosing-your-theme.md, getting-started.md",
+            "width": 700,
+            "height": 445
+          },
+          {
+            "id": "image::img_mkdocs_theme_dark_mode",
+            "similarity": 0.4393,
+            "distance": 0.5607,
+            "document": "[Documentation Image: img/mkdocs_theme_dark_mode.png] MkDocs theme in dark mode (referenced in user-guide/choosing-your-theme.md)",
+            "source": "img/mkdocs_theme_dark_mode.png",
+            "image_path": "assets/indexed_img/mkdocs_theme_dark_mode.png",
+            "alt_text": "MkDocs theme in dark mode",
+            "referenced_in": "user-guide/choosing-your-theme.md",
+            "width": 1238,
+            "height": 964
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q3",
+      "tag": "Time only \u2014 Verbatim Mandatory",
+      "prompt": "What's today's date?",
+      "retrieval": {
+        "query": "What's today's date?",
+        "text_hits": [
+          {
+            "id": "text::user-guide_configuration_md::0059",
+            "similarity": 0.5695,
+            "distance": 0.4305,
+            "cleaned_text": "[Configuration > Special YAML tags > Paths relative to the current file or site]\nThis allows the [pymdownx.snippets] extension to include files relative to the current Markdown file, which without this tag it would have no way of knowing.\n\nNote: Even for the default case, any extension's base path is technically the *current working directory* although the assumption is that it's the *directory of mkdocs.yml*. So even if you don't want the paths to be relative, to improve the default behavior, always prefer to use this idiom:\n\n> ```yaml\n> markdown_extensions:\n>   - pymdownx.snippets:\n>       base_path: !relative $config_dir  # Relative to the root directory with mkdocs.yml\n> ```",
+            "raw_markdown": "[Configuration > Special YAML tags > Paths relative to the current file or site]\nThis allows the [pymdownx.snippets] extension to include files relative to the current Markdown file, which without this tag it would have no way of knowing.\n\n> NOTE: Even for the default case, any extension's base path is technically the *current working directory* although the assumption is that it's the *directory of mkdocs.yml*. So even if you don't want the paths to be relative, to improve the default behavior, always prefer to use this idiom:\n>\n\n> ```yaml\n> markdown_extensions:\n>   - pymdownx.snippets:\n>       base_path: !relative $config_dir  # Relative to the root directory with mkdocs.yml\n> ```",
+            "source": "user-guide/configuration.md",
+            "title": "Configuration",
+            "section": "Paths relative to the current file or site",
+            "breadcrumb": "Configuration > Special YAML tags > Paths relative to the current file or site",
+            "chunk_index": 59,
+            "char_len": 687
+          },
+          {
+            "id": "text::user-guide_configuration_md::0058",
+            "similarity": 0.5537,
+            "distance": 0.4463,
+            "cleaned_text": "[Configuration > Special YAML tags > Paths relative to the current file or site]\n### Paths relative to the current file or site\n\nNEW: **New in version 1.5.**\n\nSome Markdown extensions can benefit from knowing the path of the Markdown file that's currently being processed, or just the root path of the current site. For that, the special tag `!relative` can be used in most contexts within the config file, though the only known usecases are within `markdown_extensions`.\n\nExamples of the possible values are:\n\n```yaml\n- !relative  # Relative to the directory of the current Markdown file\n- !relative $docs_dir  # Path of the docs_dir\n- !relative $config_dir  # Path of the directory that contains the main mkdocs.yml\n- !relative $config_dir/some/child/dir  # Some subdirectory of the root config directory\n```\n\n(Here, `$docs_dir` and `$config_dir` are currently the *only* special prefixes that are recognized.)\n\nExample:\n\n```yaml\nmarkdown_extensions:\n  - pymdownx.snippets:\n      base_path: !relative  # Relative to the current Markdown file\n```",
+            "raw_markdown": "[Configuration > Special YAML tags > Paths relative to the current file or site]\n### Paths relative to the current file or site\n\nNEW: **New in version 1.5.**\n\nSome Markdown extensions can benefit from knowing the path of the Markdown file that's currently being processed, or just the root path of the current site. For that, the special tag `!relative` can be used in most contexts within the config file, though the only known usecases are within [`markdown_extensions`](#markdown_extensions).\n\nExamples of the possible values are:\n\n```yaml\n- !relative  # Relative to the directory of the current Markdown file\n- !relative $docs_dir  # Path of the docs_dir\n- !relative $config_dir  # Path of the directory that contains the main mkdocs.yml\n- !relative $config_dir/some/child/dir  # Some subdirectory of the root config directory\n```\n\n(Here, `$docs_dir` and `$config_dir` are currently the *only* special prefixes that are recognized.)\n\nExample:\n\n```yaml\nmarkdown_extensions:\n  - pymdownx.snippets:\n      base_path: !relative  # Relative to the current Markdown file\n```",
+            "source": "user-guide/configuration.md",
+            "title": "Configuration",
+            "section": "Paths relative to the current file or site",
+            "breadcrumb": "Configuration > Special YAML tags > Paths relative to the current file or site",
+            "chunk_index": 58,
+            "char_len": 1047
+          },
+          {
+            "id": "text::user-guide_configuration_md::0041",
+            "similarity": 0.5357,
+            "distance": 0.4643,
+            "cleaned_text": "[Configuration > Live Reloading > use_directory_urls]\n`false` when:\n\n* opening pages directly from the file system\n* publishing the documentation to a static S3 website.\n\n**`use_directory_urls: true`**\n\nThe default style of `use_directory_urls: true` creates more user friendly URLs,\nand is usually what you'll want to use.\n\nSource file      | Generated File            | URL Format\n---------------- | ------------------------- | ---------------\nindex.md         | /index.html               | /\napi-guide.md     | /api-guide/index.html     | /api-guide/\nabout/license.md | /about/license/index.html | /about/license/\n\n**default**: `true`",
+            "raw_markdown": "[Configuration > Live Reloading > use_directory_urls]\n`false` when:\n\n* opening pages directly from the file system\n* publishing the documentation to a static S3 website.\n\n**`use_directory_urls: true`**\n\nThe default style of `use_directory_urls: true` creates more user friendly URLs,\nand is usually what you'll want to use.\n\nSource file      | Generated File            | URL Format\n---------------- | ------------------------- | ---------------\nindex.md         | /index.html               | /\napi-guide.md     | /api-guide/index.html     | /api-guide/\nabout/license.md | /about/license/index.html | /about/license/\n\n**default**: `true`",
+            "source": "user-guide/configuration.md",
+            "title": "Configuration",
+            "section": "use_directory_urls",
+            "breadcrumb": "Configuration > Live Reloading > use_directory_urls",
+            "chunk_index": 41,
+            "char_len": 637
+          },
+          {
+            "id": "text::user-guide_writing-your-docs_md::0015",
+            "similarity": 0.5319,
+            "distance": 0.4681,
+            "cleaned_text": "[Writing your docs > Writing with Markdown > Meta-Data]\n### Meta-Data\n\nMkDocs includes support for both YAML and MultiMarkdown style meta-data (often\ncalled front-matter). Meta-data consists of a series of keywords and values\ndefined at the beginning of a Markdown document, which are stripped from the\ndocument prior to it being processing by Python-Markdown. The key/value pairs\nare passed by MkDocs to the page template. Therefore, if a theme includes\nsupport, the values of any keys can be displayed on the page or used to control\nthe page rendering. See your theme's documentation for information about which\nkeys may be supported, if any.\n\nIn addition to displaying information in a template, MkDocs includes support for\na few predefined meta-data keys which can alter the behavior of MkDocs for that\nspecific page. The following keys are supported:\n\n*   **`template`**\n\nThe template to use with the current page.",
+            "raw_markdown": "[Writing your docs > Writing with Markdown > Meta-Data]\n### Meta-Data\n\nMkDocs includes support for both YAML and MultiMarkdown style meta-data (often\ncalled front-matter). Meta-data consists of a series of keywords and values\ndefined at the beginning of a Markdown document, which are stripped from the\ndocument prior to it being processing by Python-Markdown. The key/value pairs\nare passed by MkDocs to the page template. Therefore, if a theme includes\nsupport, the values of any keys can be displayed on the page or used to control\nthe page rendering. See your theme's documentation for information about which\nkeys may be supported, if any.\n\nIn addition to displaying information in a template, MkDocs includes support for\na few predefined meta-data keys which can alter the behavior of MkDocs for that\nspecific page. The following keys are supported:\n\n*   **`template`**\n\nThe template to use with the current page.",
+            "source": "user-guide/writing-your-docs.md",
+            "title": "Writing your docs",
+            "section": "Meta-Data",
+            "breadcrumb": "Writing your docs > Writing with Markdown > Meta-Data",
+            "chunk_index": 15,
+            "char_len": 919
+          }
+        ],
+        "image_hits": []
+      }
+    },
+    {
+      "id": "Q4",
+      "tag": "Both tools \u2014 Verbatim Mandatory",
+      "prompt": "Give me the `copyright` line for my mkdocs.yml with the current year.",
+      "retrieval": {
+        "query": "Give me the `copyright` line for my mkdocs.yml with the current year.",
+        "text_hits": [
+          {
+            "id": "text::user-guide_configuration_md::0014",
+            "similarity": 0.7508,
+            "distance": 0.2492,
+            "cleaned_text": "[Configuration > Project information > copyright]\n### copyright\n\nSet the copyright information to be included in the documentation by the theme.\n\n**default**: `null`",
+            "raw_markdown": "[Configuration > Project information > copyright]\n### copyright\n\nSet the copyright information to be included in the documentation by the theme.\n\n**default**: `null`",
+            "source": "user-guide/configuration.md",
+            "title": "Configuration",
+            "section": "copyright",
+            "breadcrumb": "Configuration > Project information > copyright",
+            "chunk_index": 14,
+            "char_len": 165
+          },
+          {
+            "id": "text::user-guide_configuration_md::0061",
+            "similarity": 0.633,
+            "distance": 0.367,
+            "cleaned_text": "[Configuration > Configuration Inheritance]\nThen, for the \"foo\" site, the primary configuration file would be defined at\n`foo/mkdocs.yml`:\n\n```yml\nINHERIT: ../base.yml\nsite_name: Foo Project\nsite_url: https://example.com/foo\n```\n\nWhen running `mkdocs build`, the file at `foo/mkdocs.yml` would be passed in as\nthe configuration file. MkDocs will then parse that file, retrieve and parse the\nparent file `base.yml` and deep merge the two. This would result in MkDocs\nreceiving the following merged configuration:\n\n```yaml\nsite_name: Foo Project\nsite_url: https://example.com/foo\n\ntheme:\n  name: mkdocs\n  locale: en\n  highlightjs: true\n\nmarkdown_extensions:\n  toc:\n    permalink: true\n  admonition: {}\n```\n\nDeep merging allows you to add and/or override various values in your primary\nconfiguration file. For example, suppose for one site you wanted to add support\nfor definition lists, use a different symbol for permalinks, and define a\ndifferent separator. In that site's primary configuration file you could do:\n\n```yaml\nINHERIT: ../base.yml\nsite_name: Bar Project\nsite_url: https://example.com/bar\n\nmarkdown_extensions:\n  def_list: {}\n  toc:\n    permalink: \uf0c1\n    separator: \"_\"\n```",
+            "raw_markdown": "[Configuration > Configuration Inheritance]\nThen, for the \"foo\" site, the primary configuration file would be defined at\n`foo/mkdocs.yml`:\n\n```yml\nINHERIT: ../base.yml\nsite_name: Foo Project\nsite_url: https://example.com/foo\n```\n\nWhen running `mkdocs build`, the file at `foo/mkdocs.yml` would be passed in as\nthe configuration file. MkDocs will then parse that file, retrieve and parse the\nparent file `base.yml` and deep merge the two. This would result in MkDocs\nreceiving the following merged configuration:\n\n```yaml\nsite_name: Foo Project\nsite_url: https://example.com/foo\n\ntheme:\n  name: mkdocs\n  locale: en\n  highlightjs: true\n\nmarkdown_extensions:\n  toc:\n    permalink: true\n  admonition: {}\n```\n\nDeep merging allows you to add and/or override various values in your primary\nconfiguration file. For example, suppose for one site you wanted to add support\nfor definition lists, use a different symbol for permalinks, and define a\ndifferent separator. In that site's primary configuration file you could do:\n\n```yaml\nINHERIT: ../base.yml\nsite_name: Bar Project\nsite_url: https://example.com/bar\n\nmarkdown_extensions:\n  def_list: {}\n  toc:\n    permalink: \uf0c1\n    separator: \"_\"\n```",
+            "source": "user-guide/configuration.md",
+            "title": "Configuration",
+            "section": "Configuration Inheritance",
+            "breadcrumb": "Configuration > Configuration Inheritance",
+            "chunk_index": 61,
+            "char_len": 1184
+          },
+          {
+            "id": "text::user-guide_configuration_md::0059",
+            "similarity": 0.6324,
+            "distance": 0.3676,
+            "cleaned_text": "[Configuration > Special YAML tags > Paths relative to the current file or site]\nThis allows the [pymdownx.snippets] extension to include files relative to the current Markdown file, which without this tag it would have no way of knowing.\n\nNote: Even for the default case, any extension's base path is technically the *current working directory* although the assumption is that it's the *directory of mkdocs.yml*. So even if you don't want the paths to be relative, to improve the default behavior, always prefer to use this idiom:\n\n> ```yaml\n> markdown_extensions:\n>   - pymdownx.snippets:\n>       base_path: !relative $config_dir  # Relative to the root directory with mkdocs.yml\n> ```",
+            "raw_markdown": "[Configuration > Special YAML tags > Paths relative to the current file or site]\nThis allows the [pymdownx.snippets] extension to include files relative to the current Markdown file, which without this tag it would have no way of knowing.\n\n> NOTE: Even for the default case, any extension's base path is technically the *current working directory* although the assumption is that it's the *directory of mkdocs.yml*. So even if you don't want the paths to be relative, to improve the default behavior, always prefer to use this idiom:\n>\n\n> ```yaml\n> markdown_extensions:\n>   - pymdownx.snippets:\n>       base_path: !relative $config_dir  # Relative to the root directory with mkdocs.yml\n> ```",
+            "source": "user-guide/configuration.md",
+            "title": "Configuration",
+            "section": "Paths relative to the current file or site",
+            "breadcrumb": "Configuration > Special YAML tags > Paths relative to the current file or site",
+            "chunk_index": 59,
+            "char_len": 687
+          },
+          {
+            "id": "text::user-guide_writing-your-docs_md::0004",
+            "similarity": 0.6317,
+            "distance": 0.3683,
+            "cleaned_text": "[Writing your docs > File layout > Configure Pages and Navigation]\n### Configure Pages and Navigation\n\nThe nav configuration setting in your `mkdocs.yml` file\ndefines which pages are included in the global site navigation menu as well as\nthe structure of that menu. If not provided, the navigation will be\nautomatically created by discovering all the Markdown files in the\ndocumentation directory. An automatically created\nnavigation configuration will always be sorted alphanumerically by file name\n(except that index files will always be listed first within a sub-section). You\nwill need to manually define your navigation configuration if you would like\nyour navigation menu sorted differently.\n\nA minimal navigation configuration could look like this:\n\n```yaml\nnav:\n  - index.md\n  - about.md\n```\n\nAll paths in the navigation configuration must be relative to the `docs_dir`\nconfiguration option. If that option is set to the default value, `docs`, the\nsource files for the above configuration would be located at `docs/index.md` and\n`docs/about.md`.",
+            "raw_markdown": "[Writing your docs > File layout > Configure Pages and Navigation]\n### Configure Pages and Navigation\n\nThe [nav](configuration.md#nav) configuration setting in your `mkdocs.yml` file\ndefines which pages are included in the global site navigation menu as well as\nthe structure of that menu. If not provided, the navigation will be\nautomatically created by discovering all the Markdown files in the\n[documentation directory](configuration.md#docs_dir). An automatically created\nnavigation configuration will always be sorted alphanumerically by file name\n(except that index files will always be listed first within a sub-section). You\nwill need to manually define your navigation configuration if you would like\nyour navigation menu sorted differently.\n\nA minimal navigation configuration could look like this:\n\n```yaml\nnav:\n  - index.md\n  - about.md\n```\n\nAll paths in the navigation configuration must be relative to the `docs_dir`\nconfiguration option. If that option is set to the default value, `docs`, the\nsource files for the above configuration would be located at `docs/index.md` and\n`docs/about.md`.",
+            "source": "user-guide/writing-your-docs.md",
+            "title": "Writing your docs",
+            "section": "Configure Pages and Navigation",
+            "breadcrumb": "Writing your docs > File layout > Configure Pages and Navigation",
+            "chunk_index": 4,
+            "char_len": 1053
+          }
+        ],
+        "image_hits": [
+          {
+            "id": "image::img_mkdocs_theme_dark_mode",
+            "similarity": 0.4024,
+            "distance": 0.5976,
+            "document": "[Documentation Image: img/mkdocs_theme_dark_mode.png] MkDocs theme in dark mode (referenced in user-guide/choosing-your-theme.md)",
+            "source": "img/mkdocs_theme_dark_mode.png",
+            "image_path": "assets/indexed_img/mkdocs_theme_dark_mode.png",
+            "alt_text": "MkDocs theme in dark mode",
+            "referenced_in": "user-guide/choosing-your-theme.md",
+            "width": 1238,
+            "height": 964
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q5",
+      "tag": "No tool \u2014 Verbatim Mandatory",
+      "prompt": "Hi, what can you help me with?",
+      "retrieval": {
+        "query": "Hi, what can you help me with?",
+        "text_hits": [
+          {
+            "id": "text::user-guide_README_md::0000",
+            "similarity": 0.6136,
+            "distance": 0.3864,
+            "cleaned_text": "[User Guide]\n# User Guide\n\nBuilding Documentation with MkDocs\n\n---\n\nThe MkDocs User Guide provides documentation for users of MkDocs. See\n[Getting Started] for an introductory tutorial. You can jump directly to a\npage listed below, or use the *next* and *previous* buttons in the navigation\nbar at the top of the page to move through the documentation in order.\n\n- Installation\n- Writing Your Docs\n- Choosing Your Theme\n- Customizing Your Theme\n- Localizing Your Theme\n- Configuration\n- Command Line Interface\n- Deploying Your Docs",
+            "raw_markdown": "[User Guide]\n# User Guide\n\nBuilding Documentation with MkDocs\n\n---\n\nThe MkDocs User Guide provides documentation for users of MkDocs. See\n[Getting Started] for an introductory tutorial. You can jump directly to a\npage listed below, or use the *next* and *previous* buttons in the navigation\nbar at the top of the page to move through the documentation in order.\n\n- [Installation](installation.md)\n- [Writing Your Docs](writing-your-docs.md)\n- [Choosing Your Theme](choosing-your-theme.md)\n- [Customizing Your Theme](customizing-your-theme.md)\n- [Localizing Your Theme](localizing-your-theme.md)\n- [Configuration](configuration.md)\n- [Command Line Interface](cli.md)\n- [Deploying Your Docs](deploying-your-docs.md)\n\n[Getting Started]: ../getting-started.md",
+            "source": "user-guide/README.md",
+            "title": "User Guide",
+            "section": "User Guide",
+            "breadcrumb": "User Guide",
+            "chunk_index": 0,
+            "char_len": 531
+          },
+          {
+            "id": "text::user-guide_configuration_md::0000",
+            "similarity": 0.5941,
+            "distance": 0.4059,
+            "cleaned_text": "[Configuration]\n# Configuration\n\nGuide to all available configuration settings.\n\n---",
+            "raw_markdown": "[Configuration]\n# Configuration\n\nGuide to all available configuration settings.\n\n---",
+            "source": "user-guide/configuration.md",
+            "title": "Configuration",
+            "section": "Configuration",
+            "breadcrumb": "Configuration",
+            "chunk_index": 0,
+            "char_len": 84
+          },
+          {
+            "id": "text::user-guide_writing-your-docs_md::0000",
+            "similarity": 0.5832,
+            "distance": 0.4168,
+            "cleaned_text": "[Writing your docs]\n# Writing your docs\n\nHow to layout and write your Markdown source files.\n\n---",
+            "raw_markdown": "[Writing your docs]\n# Writing your docs\n\nHow to layout and write your Markdown source files.\n\n---",
+            "source": "user-guide/writing-your-docs.md",
+            "title": "Writing your docs",
+            "section": "Writing your docs",
+            "breadcrumb": "Writing your docs",
+            "chunk_index": 0,
+            "char_len": 97
+          },
+          {
+            "id": "text::user-guide_choosing-your-theme_md::0004",
+            "similarity": 0.5822,
+            "distance": 0.4178,
+            "cleaned_text": "[Choosing your Theme > mkdocs]\n**`analytics`**: Defines configuration options for an analytics service.\n    Currently, only Google Analytics v4 is supported via the `gtag` option.\n\n*   **`gtag`**: To enable Google Analytics, set to a Google Analytics v4\n    tracking ID, which uses the `G-` format. See Google's documentation to\n    Set up Analytics for a website and/or app (GA4) or to\n    Upgrade to a Google Analytics 4 property.\n\n```yaml\n        theme:\n          name: mkdocs\n          analytics:\n            gtag: G-ABC123\n        ```\n\nWhen set to the default (`null`) Google Analytics is disabled for the\n        site.\n\n*   **`shortcuts`**: Defines keyboard shortcut keys.\n\n```yaml\n    theme:\n      name: mkdocs\n      shortcuts:\n        help: 191    # ?\n        next: 78     # n\n        previous: 80 # p\n        search: 83   # s\n    ```\n\nAll values must be numeric key codes. It is best to use keys that are\n    available on all keyboards. You may use  to determine\n    the key code for a given key.\n\n*   **`help`**: Display a help modal that lists the keyboard shortcuts.\n        Default: `191` (&quest;)",
+            "raw_markdown": "[Choosing your Theme > mkdocs]\n**`analytics`**: Defines configuration options for an analytics service.\n    Currently, only Google Analytics v4 is supported via the `gtag` option.\n\n*   **`gtag`**: To enable Google Analytics, set to a Google Analytics v4\n    tracking ID, which uses the `G-` format. See Google's documentation to\n    [Set up Analytics for a website and/or app (GA4)][setup-GA4] or to\n    [Upgrade to a Google Analytics 4 property][upgrade-GA4].\n\n```yaml\n        theme:\n          name: mkdocs\n          analytics:\n            gtag: G-ABC123\n        ```\n\nWhen set to the default (`null`) Google Analytics is disabled for the\n        site.\n\n*   **`shortcuts`**: Defines keyboard shortcut keys.\n\n```yaml\n    theme:\n      name: mkdocs\n      shortcuts:\n        help: 191    # ?\n        next: 78     # n\n        previous: 80 # p\n        search: 83   # s\n    ```\n\nAll values must be numeric key codes. It is best to use keys that are\n    available on all keyboards. You may use <https://keycode.info/> to determine\n    the key code for a given key.\n\n*   **`help`**: Display a help modal that lists the keyboard shortcuts.\n        Default: `191` (&quest;)",
+            "source": "user-guide/choosing-your-theme.md",
+            "title": "Choosing your Theme",
+            "section": "mkdocs",
+            "breadcrumb": "Choosing your Theme > mkdocs",
+            "chunk_index": 4,
+            "char_len": 1111
+          }
+        ],
+        "image_hits": []
+      }
+    },
+    {
+      "id": "Q6",
+      "tag": "Bonus 1 \u2014 Multimodal Image Search",
+      "prompt": "What does the default MkDocs initial site layout look like? Show me any relevant screenshot from the docs.",
+      "retrieval": {
+        "query": "What does the default MkDocs initial site layout look like? Show me any relevant screenshot from the docs.",
+        "text_hits": [
+          {
+            "id": "text::user-guide_writing-your-docs_md::0004",
+            "similarity": 0.7387,
+            "distance": 0.2613,
+            "cleaned_text": "[Writing your docs > File layout > Configure Pages and Navigation]\n### Configure Pages and Navigation\n\nThe nav configuration setting in your `mkdocs.yml` file\ndefines which pages are included in the global site navigation menu as well as\nthe structure of that menu. If not provided, the navigation will be\nautomatically created by discovering all the Markdown files in the\ndocumentation directory. An automatically created\nnavigation configuration will always be sorted alphanumerically by file name\n(except that index files will always be listed first within a sub-section). You\nwill need to manually define your navigation configuration if you would like\nyour navigation menu sorted differently.\n\nA minimal navigation configuration could look like this:\n\n```yaml\nnav:\n  - index.md\n  - about.md\n```\n\nAll paths in the navigation configuration must be relative to the `docs_dir`\nconfiguration option. If that option is set to the default value, `docs`, the\nsource files for the above configuration would be located at `docs/index.md` and\n`docs/about.md`.",
+            "raw_markdown": "[Writing your docs > File layout > Configure Pages and Navigation]\n### Configure Pages and Navigation\n\nThe [nav](configuration.md#nav) configuration setting in your `mkdocs.yml` file\ndefines which pages are included in the global site navigation menu as well as\nthe structure of that menu. If not provided, the navigation will be\nautomatically created by discovering all the Markdown files in the\n[documentation directory](configuration.md#docs_dir). An automatically created\nnavigation configuration will always be sorted alphanumerically by file name\n(except that index files will always be listed first within a sub-section). You\nwill need to manually define your navigation configuration if you would like\nyour navigation menu sorted differently.\n\nA minimal navigation configuration could look like this:\n\n```yaml\nnav:\n  - index.md\n  - about.md\n```\n\nAll paths in the navigation configuration must be relative to the `docs_dir`\nconfiguration option. If that option is set to the default value, `docs`, the\nsource files for the above configuration would be located at `docs/index.md` and\n`docs/about.md`.",
+            "source": "user-guide/writing-your-docs.md",
+            "title": "Writing your docs",
+            "section": "Configure Pages and Navigation",
+            "breadcrumb": "Writing your docs > File layout > Configure Pages and Navigation",
+            "chunk_index": 4,
+            "char_len": 1053
+          },
+          {
+            "id": "text::user-guide_writing-your-docs_md::0001",
+            "similarity": 0.7351,
+            "distance": 0.2649,
+            "cleaned_text": "[Writing your docs > File layout]\n## File layout\n\nYour documentation source should be written as regular Markdown files (see\nWriting with Markdown below), and placed in the\ndocumentation directory. By default, this directory\nwill be named `docs` and will exist at the top level of your project, alongside\nthe `mkdocs.yml` configuration file.\n\nThe simplest project you can create will look something like this:\n\n```text\nmkdocs.yml\ndocs/\n    index.md\n```\n\nBy convention your project homepage should be named `index.md` (see Index\npages below for details). Any of the following file\nextensions may be used for your Markdown source files: `markdown`, `mdown`,\n`mkdn`, `mkd`, `md`. All Markdown files included in your documentation\ndirectory will be rendered in the built site regardless of any settings.\n\nNOTE:\nFiles and directories with names which begin with a dot (for example: `.foo.md` or `.bar/baz.md`) are ignored by MkDocs. This can be overridden with the `exclude_docs` config.\n\nYou can also create multi-page documentation, by creating several Markdown\nfiles:",
+            "raw_markdown": "[Writing your docs > File layout]\n## File layout\n\nYour documentation source should be written as regular Markdown files (see\n[Writing with Markdown](#writing-with-markdown) below), and placed in the\n[documentation directory](configuration.md#docs_dir). By default, this directory\nwill be named `docs` and will exist at the top level of your project, alongside\nthe `mkdocs.yml` configuration file.\n\nThe simplest project you can create will look something like this:\n\n```text\nmkdocs.yml\ndocs/\n    index.md\n```\n\nBy convention your project homepage should be named `index.md` (see [Index\npages](#index-pages) below for details). Any of the following file\nextensions may be used for your Markdown source files: `markdown`, `mdown`,\n`mkdn`, `mkd`, `md`. All Markdown files included in your documentation\ndirectory will be rendered in the built site regardless of any settings.\n\nNOTE:\nFiles and directories with names which begin with a dot (for example: `.foo.md` or `.bar/baz.md`) are ignored by MkDocs. This can be overridden with the [`exclude_docs` config](configuration.md#exclude_docs).\n\nYou can also create multi-page documentation, by creating several Markdown\nfiles:",
+            "source": "user-guide/writing-your-docs.md",
+            "title": "Writing your docs",
+            "section": "File layout",
+            "breadcrumb": "Writing your docs > File layout",
+            "chunk_index": 1,
+            "char_len": 1065
+          },
+          {
+            "id": "text::user-guide_writing-your-docs_md::0002",
+            "similarity": 0.7086,
+            "distance": 0.2914,
+            "cleaned_text": "[Writing your docs > File layout]\nwith the `exclude_docs` config.\n\nYou can also create multi-page documentation, by creating several Markdown\nfiles:\n\n```text\nmkdocs.yml\ndocs/\n    index.md\n    about.md\n    license.md\n```\n\nThe file layout you use determines the URLs that are used for the generated\npages. Given the above layout, pages would be generated for the following URLs:\n\n```text\n/\n/about/\n/license/\n```\n\nYou can also include your Markdown files in nested directories if that better\nsuits your documentation layout.\n\n```text\ndocs/\n    index.md\n    user-guide/getting-started.md\n    user-guide/configuration-options.md\n    license.md\n```\n\nSource files inside nested directories will cause pages to be generated with\nnested URLs, like so:\n\n```text\n/\n/user-guide/getting-started/\n/user-guide/configuration-options/\n/license/\n```\n\nAny files which are not identified as Markdown files (by their file extension)\nwithin the documentation directory are copied by\nMkDocs to the built site unaltered. See\nhow to link to images and media below for details.",
+            "raw_markdown": "[Writing your docs > File layout]\nwith the [`exclude_docs` config](configuration.md#exclude_docs).\n\nYou can also create multi-page documentation, by creating several Markdown\nfiles:\n\n```text\nmkdocs.yml\ndocs/\n    index.md\n    about.md\n    license.md\n```\n\nThe file layout you use determines the URLs that are used for the generated\npages. Given the above layout, pages would be generated for the following URLs:\n\n```text\n/\n/about/\n/license/\n```\n\nYou can also include your Markdown files in nested directories if that better\nsuits your documentation layout.\n\n```text\ndocs/\n    index.md\n    user-guide/getting-started.md\n    user-guide/configuration-options.md\n    license.md\n```\n\nSource files inside nested directories will cause pages to be generated with\nnested URLs, like so:\n\n```text\n/\n/user-guide/getting-started/\n/user-guide/configuration-options/\n/license/\n```\n\nAny files which are not identified as Markdown files (by their file extension)\nwithin the [documentation directory](configuration.md#docs_dir) are copied by\nMkDocs to the built site unaltered. See\n[how to link to images and media](#linking-to-images-and-media) below for details.",
+            "source": "user-guide/writing-your-docs.md",
+            "title": "Writing your docs",
+            "section": "File layout",
+            "breadcrumb": "Writing your docs > File layout",
+            "chunk_index": 2,
+            "char_len": 1051
+          },
+          {
+            "id": "text::user-guide_choosing-your-theme_md::0001",
+            "similarity": 0.7064,
+            "distance": 0.2936,
+            "cleaned_text": "[Choosing your Theme > mkdocs]\n## mkdocs\n\nThe default theme, which was built as a custom [Bootstrap] theme, supports almost\nevery feature of MkDocs.\n\n      [Image: MkDocs theme in light mode]\n\n      [Image: MkDocs theme in dark mode]\n\nIn addition to the default theme configuration options, the `mkdocs` theme\nsupports the following options:\n\n*   **`color_mode`**: Set the default color mode for the theme to one of `light`,\n    `dark`, or `auto`. The `auto` mode will switch to `light` or `dark` based on\n    the system configuration of the user's device. Default: `light`.",
+            "raw_markdown": "[Choosing your Theme > mkdocs]\n## mkdocs\n\nThe default theme, which was built as a custom [Bootstrap] theme, supports almost\nevery feature of MkDocs.\n\n<div id=\"mkdocs-theme-images\" class=\"carousel slide carousel-fade\" data-bs-ride=\"carousel\">\n  <div class=\"carousel-inner\">\n    <div class=\"carousel-item active\">\n      <img src=\"../../img/mkdocs_theme_light_mode.png\" class=\"d-block w-100\" alt=\"MkDocs theme in light mode\">\n    </div>\n    <div class=\"carousel-item\">\n      <img src=\"../../img/mkdocs_theme_dark_mode.png\" class=\"d-block w-100\" alt=\"MkDocs theme in dark mode\">\n    </div>\n  </div>\n</div>\n\nIn addition to the default [theme configuration options][theme], the `mkdocs` theme\nsupports the following options:\n\n*   **`color_mode`**: Set the default color mode for the theme to one of `light`,\n    `dark`, or `auto`. The `auto` mode will switch to `light` or `dark` based on\n    the system configuration of the user's device. Default: `light`.",
+            "source": "user-guide/choosing-your-theme.md",
+            "title": "Choosing your Theme",
+            "section": "mkdocs",
+            "breadcrumb": "Choosing your Theme > mkdocs",
+            "chunk_index": 1,
+            "char_len": 574
+          }
+        ],
+        "image_hits": [
+          {
+            "id": "image::img_readthedocs",
+            "similarity": 0.515,
+            "distance": 0.485,
+            "document": "[Documentation Image: img/readthedocs.png] ReadTheDocs; Screenshot (referenced in user-guide/choosing-your-theme.md, getting-started.md)",
+            "source": "img/readthedocs.png",
+            "image_path": "assets/indexed_img/readthedocs.png",
+            "alt_text": "ReadTheDocs; Screenshot",
+            "referenced_in": "user-guide/choosing-your-theme.md, getting-started.md",
+            "width": 700,
+            "height": 445
+          },
+          {
+            "id": "image::img_screenshot",
+            "similarity": 0.5093,
+            "distance": 0.4907,
+            "document": "[Documentation Image: img/screenshot.png] Screenshot; The MkDocs live server (referenced in user-guide/writing-your-docs.md, getting-started.md)",
+            "source": "img/screenshot.png",
+            "image_path": "assets/indexed_img/screenshot.png",
+            "alt_text": "Screenshot; The MkDocs live server",
+            "referenced_in": "user-guide/writing-your-docs.md, getting-started.md",
+            "width": 1037,
+            "height": 697
+          }
+        ]
+      }
+    }
+  ],
+  "d7_results": [
+    {
+      "id": "Q1",
+      "tag": "Docs only \u2014 Verbatim Mandatory",
+      "passed": true,
+      "gate_reason": "tools=['search_mkdocs_docs'], has_nav=True, has_citation=True",
+      "trace": {
+        "thread_id": "eval-q1",
+        "user_id": "eval-user",
+        "message": "How do I add a page to the navigation?",
+        "answer": "By default, MkDocs automatically discovers all Markdown files inside your documentation directory (`docs_dir`, which defaults to `docs/`) and adds them to the navigation menu in alphanumeric order (sources: `user-guide/writing-your-docs.md`, `user-guide/configuration.md`).\n\nIf you want to explicitly define or control the pages in your navigation, you can use the `nav` setting in your `mkdocs.yml` file (sources: `user-guide/writing-your-docs.md`, `user-guide/configuration.md`).\n\n### 1. Automatic Navigation (Default)\nIf you don't define a `nav` block in `mkdocs.yml`, simply create a new Markdown file (for example, `docs/faq.md`), and MkDocs will automatically include it in the navigation.\n\n### 2. Manual Navigation\nTo explicitly control the order, titles, or structure of your pages, add a `nav` section to your `mkdocs.yml` (sources: `user-guide/writing-your-docs.md`, `user-guide/configuration.md`):\n\n```yaml\nnav:\n  - Home: index.md\n  - About: about.md\n  - FAQ: faq.md  # <-- Added page\n```\n\n* **Path requirement:** All paths under `nav` must be relative to your `docs_dir` (sources: `user-guide/writing-your-docs.md`, `user-guide/configuration.md`).\n* **Custom Titles:** You can specify a custom title before the filename (e.g., `- FAQ: faq.md`). If omitted, MkDocs will automatically infer the title from the document or file name (sources: `user-guide/writing-your-docs.md`).\n* **Sub-sections:** You can group pages into nested sub-sections using indentation (source: `user-guide/writing-your-docs.md`):\n\n```yaml\nnav:\n  - Home: index.md\n  - User Guide:\n    - Writing your docs: writing-your-docs.md\n    - FAQ: faq.md  # <-- Added page inside a section\n```",
+        "tool_calls": [
+          {
+            "id": "call_12401615216062713885",
+            "name": "search_mkdocs_docs",
+            "args": {
+              "query": "add page to navigation nav mkdocs.yml"
+            },
+            "output": "[Retrieved MkDocs Documentation Chunks]\n\n--- Chunk 1 | source: user-guide/writing-your-docs.md | section: Writing your docs > File layout > Configure Pages and Navigation | cosine: 0.8054 ---\n[Writing your docs > File layout > Configure Pages and Navigation]\n### Configure Pages and Navigation\n\nThe [nav](configuration.md#nav) configuration setting in your `mkdocs.yml` file\ndefines which pages are included in the global site navigation menu as well as\nthe structure of that menu. If not provided, the navigation will be\nautomatically created by discovering all the Markdown files in the\n[documentation directory](configuration.md#docs_dir). An automatically created\nnavigation configuration will always be sorted alphanumerically by file name\n(except that index files will always be listed first within a sub-section). You\nwill need to manually define your navigation configuration if you would like\nyour navigation menu sorted differently.\n\nA minimal navigation configuration could look like this:\n\n```yaml\nnav:\n  - index.md\n  - about.md\n```\n\nAll paths in the navigation configuration must be relative to the `docs_dir`\nconfiguration option. If that option is set to the default value, `docs`, the\nsource files for the above configuration would be located at `docs/index.md` and\n`docs/about.md`.\n\n--- Chunk 2 | source: user-guide/configuration.md | section: Configuration > Documentation layout > nav | cosine: 0.7480 ---\n[Configuration > Documentation layout > nav]\n### nav\n\nThis setting is used to determine the format and layout of the global navigation\nfor the site. A minimal navigation configuration could look like this:\n\n```yaml\nnav:\n  - 'index.md'\n  - 'about.md'\n```\n\nAll paths in the navigation configuration must be relative to the\n[`docs_dir`](#docs_dir) configuration option. See the section on [configuring\npages and navigation] for a more detailed breakdown, including how to create\nsub-sections.\n\nNavigation items may also include links to external sites. While titles are\noptional for internal links, they are required for external links. An external\nlink may be a full URL or a relative URL. Any path which is not found in the\nfiles is assumed to be an external link. See the section about [Meta-Data] on\nhow MkDocs determines the page title of a document.\n\n```yaml\nnav:\n  - Introduction: 'index.md'\n  - 'about.md'\n  - 'Issue Tracker': 'https://example.com/'\n```\n\nIn the above example, the first two items point to local files while the third\npoints to an external site.\n\n--- Chunk 3 | source: user-guide/writing-your-docs.md | section: Writing your docs > File layout > Configure Pages and Navigation | cosine: 0.7443 ---\n[Writing your docs > File layout > Configure Pages and Navigation]\noption is set to the default value, `docs`, the\nsource files for the above configuration would be located at `docs/index.md` and\n`docs/about.md`.\n\nThe above example will result in two navigation items being created at the top\nlevel and with their titles inferred from the contents of the Markdown file or,\nif no title is defined within the file, of the file name. To override the title\nin the `nav` setting add a title right before the filename.\n\n```yaml\nnav:\n  - Home: index.md\n  - About: about.md\n```\n\nNote that if a title is defined for a page in the navigation, that title will be\nused throughout the site for that page and will override any title defined\nwithin the page itself.\n\nNavigation sub-sections can be created by listing related pages together under a\nsection title. For example:\n\n```yaml\nnav:\n  - Home: index.md\n  - User Guide:\n    - Writing your docs: writing-your-docs.md\n    - Styling your docs: styling-your-docs.md\n  - About:\n    - License: license.md\n    - Release Notes: release-notes.md\n```\n\n--- Chunk 4 | source: user-guide/configuration.md | section: Configuration > Documentation layout > nav | cosine: 0.7310 ---\n[Configuration > Documentation layout > nav]\nabsolute path from the\nserver root and effectively points to `https://example.com/bugs/`. Of course, the\n`User Guide` points to a local MkDocs page.\n\n**default**: By default `nav` will contain an alphanumerically sorted, nested\nlist of all the Markdown files found within the `docs_dir` and its\nsub-directories. Index files will always be listed first within a sub-section.\n\n[Relevant Documentation Images]\n- Image 1: source=img/initial-layout.png | image_path=assets/indexed_img/initial-layout.png | alt_text=\"The initial MkDocs layout\" | referenced_in=getting-started.md | cosine=0.4922\n- Image 2: source=img/readthedocs.png | image_path=assets/indexed_img/readthedocs.png | alt_text=\"ReadTheDocs; Screenshot\" | referenced_in=user-guide/choosing-your-theme.md, getting-started.md | cosine=0.4784"
+          }
+        ],
+        "retrieved_images": [
+          {
+            "source": "img/initial-layout.png",
+            "image_path": "assets/indexed_img/initial-layout.png",
+            "alt_text": "The initial MkDocs layout",
+            "referenced_in": "getting-started.md",
+            "similarity": 0.4922
+          },
+          {
+            "source": "img/readthedocs.png",
+            "image_path": "assets/indexed_img/readthedocs.png",
+            "alt_text": "ReadTheDocs; Screenshot",
+            "referenced_in": "user-guide/choosing-your-theme.md, getting-started.md",
+            "similarity": 0.4784
+          }
+        ],
+        "memories": [],
+        "summary": ""
+      }
+    },
+    {
+      "id": "Q2",
+      "tag": "Docs only \u2014 Theming & Customization",
+      "passed": true,
+      "gate_reason": "tools=['search_mkdocs_docs', 'search_mkdocs_docs'], has_custom_dir=True, has_citation=True",
+      "trace": {
+        "thread_id": "eval-q2",
+        "user_id": "eval-user",
+        "message": "How do I customize a built-in theme or override template blocks in MkDocs?",
+        "answer": "To customize a built-in theme or override template blocks in MkDocs, you use the `theme.custom_dir` configuration option in your `mkdocs.yml` file. This lets you override individual template files, blocks, and static assets without creating an entirely new theme from scratch.\n\n*(Source: `user-guide/customizing-your-theme.md`)*\n\n---\n\n### Step 1: Create a Custom Directory\n\nCreate a directory (for example, `custom_theme/`) in your project root, next to your `docs_dir`:\n\n```bash\nmkdir custom_theme\n```\n\n### Step 2: Configure `mkdocs.yml`\n\nPoint your `theme.custom_dir` setting to your new directory:\n\n```yaml\ntheme:\n  name: mkdocs  # Or another installed built-in theme name (e.g., readthedocs)\n  custom_dir: custom_theme/\n```\n\n*(Source: `user-guide/customizing-your-theme.md`)*\n\n---\n\n### Step 3: Overriding Template Blocks\n\nMany parts of built-in themes (such as the default `mkdocs` or `readthedocs` themes) are wrapped in template blocks. To override specific blocks, create a `main.html` file inside your `custom_dir` that extends `base.html` and redefines the blocks you want to change.\n\nFor example, to alter the page title in the document head:\n\n```django\n{% extends \"base.html\" %}\n\n{% block htmltitle %}\n<title>Custom title goes here</title>\n{% endblock %}\n```\n\n*(Source: `user-guide/customizing-your-theme.md`)*\n\n#### Available Blocks in Built-in Themes\nThe `mkdocs` and `read-the-docs` themes provide the following template blocks for you to override:\n\n* `site_meta`: Contains meta tags in the document head.\n* `htmltitle`: Contains the page title in the document head.\n* `styles`: Contains the link tags for stylesheets.\n* `libs`: Contains the JavaScript libraries (jQuery, etc.) included in the page header.\n* `scripts`: Contains JavaScript scripts which should execute after a page loads.\n* `analytics`: Contains the analytics script.\n* `extrahead`: An empty block in the `<head>` to insert custom tags, scripts, etc.\n* `site_name`: Contains the site name in the navigation bar.\n* `site_nav`: Contains the site navigation in the navigation bar.\n* `search_button`: Contains the search box in the navigation bar.\n* `next_prev`: Contains the next and previous buttons in the navigation bar.\n* `repo`: Contains the repository link in the navigation bar.\n* `content`: Contains the page content and table of contents for the page.\n* `footer`: Contains the page footer.\n\n*(Source: `user-guide/customizing-your-theme.md`)*\n\n---\n\n### Overriding Entire Files or Assets\n\nAny file in your `custom_dir` that shares the exact filename and relative path as a file in the parent theme will replace it. Additional files will be added to the theme.\n\n* **Overriding Error Pages:** Add a `404.html` file to `custom_theme/`.\n* **Overriding Favicons:** Add your icon at `custom_theme/img/favicon.ico`.\n* **Adding JavaScript Libraries:** Place library files under `custom_theme/js/`.",
+        "tool_calls": [
+          {
+            "id": "call_11238323257006963797",
+            "name": "search_mkdocs_docs",
+            "args": {
+              "query": "custom_dir override template blocks custom theme"
+            },
+            "output": "[Retrieved MkDocs Documentation Chunks]\n\n--- Chunk 1 | source: user-guide/customizing-your-theme.md | section: Customizing Your Theme > Using the theme custom_dir > Overriding Template Blocks | cosine: 0.7706 ---\n[Customizing Your Theme > Using the theme custom_dir > Overriding Template Blocks]\n### Overriding Template Blocks\n\nThe built-in themes implement many of their parts inside template blocks which\ncan be individually overridden in the `main.html` template. Simply create a\n`main.html` template file in your `custom_dir` and define replacement blocks\nwithin that file. Just make sure that the `main.html` extends `base.html`. For\nexample, to alter the title of the MkDocs theme, your replacement `main.html`\ntemplate would contain the following:\n\n```django\n{% extends \"base.html\" %}\n\n{% block htmltitle %}\n<title>Custom title goes here</title>\n{% endblock %}\n```\n\n--- Chunk 2 | source: user-guide/customizing-your-theme.md | section: Customizing Your Theme > Using the theme custom_dir > Overriding Template Blocks | cosine: 0.7571 ---\n[Customizing Your Theme > Using the theme custom_dir > Overriding Template Blocks]\nthe parent theme you are using to determine what\nblocks are available to override. The MkDocs and ReadTheDocs themes provide the\nfollowing blocks:\n\n* `site_meta`: Contains meta tags in the document head.\n* `htmltitle`: Contains the page title in the document head.\n* `styles`: Contains the link tags for stylesheets.\n* `libs`: Contains the JavaScript libraries (jQuery, etc) included in the page header.\n* `scripts`: Contains JavaScript scripts which should execute after a page loads.\n* `analytics`: Contains the analytics script.\n* `extrahead`: An empty block in the `<head>` to insert custom tags/scripts/etc.\n* `site_name`: Contains the site name in the navigation bar.\n* `site_nav`: Contains the site navigation in the navigation bar.\n* `search_button`: Contains the search box in the navigation bar.\n* `next_prev`: Contains the next and previous buttons in the navigation bar.\n* `repo`: Contains the repository link in the navigation bar.\n* `content`: Contains the page content and table of contents for the page.\n* `footer`: Contains the page footer.\n\n--- Chunk 3 | source: user-guide/customizing-your-theme.md | section: Customizing Your Theme > Using the theme custom_dir > Overriding Template Blocks | cosine: 0.7533 ---\n[Customizing Your Theme > Using the theme custom_dir > Overriding Template Blocks]\nIn the above example, the `htmltitle` block defined in your custom `main.html` file\nwill be used in place of the default `htmltitle` block defined in the parent theme.\nYou may re-define as many blocks as you desire, as long as those blocks are\ndefined in the parent. For example, you could replace the Google Analytics\nscript with one for a different service or replace the search feature with your\nown. You will need to consult the parent theme you are using to determine what\nblocks are available to override. The MkDocs and ReadTheDocs themes provide the\nfollowing blocks:\n\n--- Chunk 4 | source: user-guide/customizing-your-theme.md | section: Customizing Your Theme > Using the theme custom_dir > Overriding Template Blocks | cosine: 0.7500 ---\n[Customizing Your Theme > Using the theme custom_dir > Overriding Template Blocks]\nlink in the navigation bar.\n* `content`: Contains the page content and table of contents for the page.\n* `footer`: Contains the page footer.\n\nYou may need to view the source template files to ensure your modifications will\nwork with the structure of the site. See [Template Variables] for a list of\nvariables you can use within your custom blocks. For a more complete\nexplanation of blocks, consult the [Jinja documentation]."
+          },
+          {
+            "id": "call_8767181036203143198",
+            "name": "search_mkdocs_docs",
+            "args": {
+              "query": "custom_dir configuration mkdocs.yml theme"
+            },
+            "output": "[Retrieved MkDocs Documentation Chunks]\n\n--- Chunk 1 | source: user-guide/customizing-your-theme.md | section: Customizing Your Theme > Using the theme custom_dir | cosine: 0.8082 ---\n[Customizing Your Theme > Using the theme custom_dir]\n## Using the theme custom_dir\n\nThe [`theme.custom_dir`][custom_dir] configuration option can be used to point\nto a directory of files which override the files in a parent theme. The parent\ntheme would be the theme defined in the [`theme.name`][name] configuration\noption. Any file in the `custom_dir` with the same name as a file in the\nparent theme will replace the file of the same name in the parent theme. Any\nadditional files in the `custom_dir` will be added to the parent theme. The\ncontents of the `custom_dir` should mirror the directory structure of the\nparent theme. You may include templates, JavaScript files, CSS files, images,\nfonts, or any other media included in a theme.\n\nNOTE:\nFor this to work, the `theme.name` setting must be set to a known\ninstalled theme. If the `name` setting is instead set to `null` (or not\ndefined), then there is no theme to override and the contents of the\n`custom_dir` must be a complete, standalone theme. See the [Theme\nDeveloper Guide][custom theme] for more information.\n\nFor example, the [mkdocs] theme ([browse source]), contains the following\ndirectory structure (in part):\n\n--- Chunk 2 | source: user-guide/customizing-your-theme.md | section: Customizing Your Theme > Using the theme custom_dir | cosine: 0.7993 ---\n[Customizing Your Theme > Using the theme custom_dir]\nGuide][custom theme] for more information.\n\nFor example, the [mkdocs] theme ([browse source]), contains the following\ndirectory structure (in part):\n\n```text\n- css\\\n- fonts\\\n- img\\\n  - favicon.ico\n  - grid.png\n- js\\\n- 404.html\n- base.html\n- content.html\n- nav-sub.html\n- nav.html\n- toc.html\n```\n\nTo override any of the files contained in that theme, create a new directory\nnext to your `docs_dir`:\n\n```bash\nmkdir custom_theme\n```\n\nAnd then point your `mkdocs.yml` configuration file at the new directory:\n\n```yaml\ntheme:\n  name: mkdocs\n  custom_dir: custom_theme/\n```\n\nTo override the 404 error page (\"file not found\"), add a new template file named\n`404.html` to the `custom_theme` directory. For information on what can be\nincluded in a template, review the [Theme Developer Guide][custom theme].\n\nTo override the favicon, you can add a new icon file at\n`custom_theme/img/favicon.ico`.\n\nTo include a JavaScript library, copy the library to the `custom_theme/js/`\ndirectory.\n\nYour directory structure should now look like this:\n\n--- Chunk 3 | source: user-guide/customizing-your-theme.md | section: Customizing Your Theme | cosine: 0.7936 ---\n[Customizing Your Theme]\n# Customizing Your Theme\n\nAltering a theme to suit your needs.\n\n---\n\nIf you would like to make a few tweaks to an existing theme, there is no need\nto create your own theme from scratch. For minor tweaks which only require\nsome CSS and/or JavaScript, you can [use the docs_dir](#using-the-docs_dir).\nHowever, for more complex customizations, including overriding templates, you\nwill need to [use the theme custom_dir](#using-the-theme-custom_dir) setting.\n\n--- Chunk 4 | source: user-guide/customizing-your-theme.md | section: Customizing Your Theme > Using the docs_dir | cosine: 0.7845 ---\n[Customizing Your Theme > Using the docs_dir]\n## Using the docs_dir\n\nThe [extra_css] and [extra_javascript] configuration options can be used to\nmake tweaks and customizations to existing themes. To use these, you simply\nneed to include either CSS or JavaScript files within your [documentation\ndirectory].\n\nFor example, to change the color of the headers in your documentation, create\na file called (for example) `style.css` and place it next to the documentation Markdown. In\nthat file add the following CSS.\n\n```css\nh1 {\n  color: red;\n}\n```\n\nThen you need to add it to `mkdocs.yml`:\n\n```yaml\nextra_css:\n  - style.css\n```\n\nAfter making these changes, they should be visible when you run\n`mkdocs serve` - if you already had this running, you should see that the CSS\nchanges were automatically picked up and the documentation will be updated.\n\nNOTE:\nAny extra CSS or JavaScript files will be added to the generated HTML\ndocument after the page content. If you desire to include a JavaScript\nlibrary, you may have better success including the library by using the\ntheme [custom_dir].\n\n[Relevant Documentation Images]\n- Image 1: source=img/readthedocs.png | image_path=assets/indexed_img/readthedocs.png | alt_text=\"ReadTheDocs; Screenshot\" | referenced_in=user-guide/choosing-your-theme.md, getting-started.md | cosine=0.4888\n- Image 2: source=img/initial-layout.png | image_path=assets/indexed_img/initial-layout.png | alt_text=\"The initial MkDocs layout\" | referenced_in=getting-started.md | cosine=0.4861"
+          }
+        ],
+        "retrieved_images": [
+          {
+            "source": "img/readthedocs.png",
+            "image_path": "assets/indexed_img/readthedocs.png",
+            "alt_text": "ReadTheDocs; Screenshot",
+            "referenced_in": "user-guide/choosing-your-theme.md, getting-started.md",
+            "similarity": 0.4888
+          },
+          {
+            "source": "img/initial-layout.png",
+            "image_path": "assets/indexed_img/initial-layout.png",
+            "alt_text": "The initial MkDocs layout",
+            "referenced_in": "getting-started.md",
+            "similarity": 0.4861
+          }
+        ],
+        "memories": [],
+        "summary": ""
+      }
+    },
+    {
+      "id": "Q3",
+      "tag": "Time only \u2014 Verbatim Mandatory",
+      "passed": true,
+      "gate_reason": "tools=['get_time'], has_current_date=True",
+      "trace": {
+        "thread_id": "eval-q3",
+        "user_id": "eval-user",
+        "message": "What's today's date?",
+        "answer": "Today's date is Monday, December 7, 2026.",
+        "tool_calls": [
+          {
+            "id": "call_15072872921125895776",
+            "name": "get_time",
+            "args": {
+              "timezone": "UTC"
+            },
+            "output": "Timezone: UTC | Weekday: Monday | Date: 2026-12-07 (December 07, 2026) | Year: 2026 | Time: 11:27:33 UTC"
+          }
+        ],
+        "retrieved_images": [],
+        "memories": [],
+        "summary": ""
+      }
+    },
+    {
+      "id": "Q4",
+      "tag": "Both tools \u2014 Verbatim Mandatory",
+      "passed": true,
+      "gate_reason": "tools=['get_time', 'search_mkdocs_docs'], has_copyright_yaml=True, has_year_2026=True",
+      "trace": {
+        "thread_id": "eval-q4",
+        "user_id": "eval-user",
+        "message": "Give me the `copyright` line for my mkdocs.yml with the current year.",
+        "answer": "According to `user-guide/configuration.md`, you can configure the `copyright` setting under the project information section of your `mkdocs.yml` file. \n\nUsing the current year (2026), here is how you can write the `copyright` line:\n\n```yaml\ncopyright: Copyright &copy; 2026 Your Name\n```\n\n*(Note: You can also use HTML entities like `&copy;` or plain text such as `\u00a9 2026 Your Name` depending on your preference).*",
+        "tool_calls": [
+          {
+            "id": "call_7415377960328093933",
+            "name": "get_time",
+            "args": {
+              "timezone": "UTC"
+            },
+            "output": "Timezone: UTC | Weekday: Monday | Date: 2026-12-07 (December 07, 2026) | Year: 2026 | Time: 11:27:36 UTC"
+          },
+          {
+            "id": "call_7415377960328096704",
+            "name": "search_mkdocs_docs",
+            "args": {
+              "query": "copyright"
+            },
+            "output": "[Retrieved MkDocs Documentation Chunks]\n\n--- Chunk 1 | source: user-guide/configuration.md | section: Configuration > Project information > copyright | cosine: 0.7361 ---\n[Configuration > Project information > copyright]\n### copyright\n\nSet the copyright information to be included in the documentation by the theme.\n\n**default**: `null`\n\n--- Chunk 2 | source: user-guide/writing-your-docs.md | section: Writing your docs | cosine: 0.5865 ---\n[Writing your docs]\n# Writing your docs\n\nHow to layout and write your Markdown source files.\n\n---\n\n--- Chunk 3 | source: user-guide/writing-your-docs.md | section: Writing your docs > Writing with Markdown > Internal links | cosine: 0.5858 ---\n[Writing your docs > Writing with Markdown > Internal links]\nfile types in\nyour documentation, which will be copied across when generating your\ndocumentation site. These might include images and other media.\n\nFor example, if your project documentation needed to include a [GitHub Pages\nCNAME file] and a PNG formatted screenshot image then your file layout might\nlook as follows:\n\n```text\nmkdocs.yml\ndocs/\n    CNAME\n    index.md\n    about.md\n    license.md\n    img/\n        screenshot.png\n```\n\nTo include images in your documentation source files, simply use any of the\nregular Markdown image syntaxes:\n\n```Markdown\nCupcake indexer is a snazzy new project for indexing small cakes.\n\n![Screenshot](img/screenshot.png)\n\n*Above: Cupcake indexer in progress*\n```\n\nYour image will now be embedded when you build the documentation, and should\nalso be previewed if you're working on the documentation with a Markdown editor.\n\n[GitHub Pages CNAME file]: https://help.github.com/articles/using-a-custom-domain-with-github-pages/\n\n#### Linking from raw HTML\n\n--- Chunk 4 | source: user-guide/writing-your-docs.md | section: Writing your docs > Writing with Markdown | cosine: 0.5797 ---\n[Writing your docs > Writing with Markdown]\n## Writing with Markdown\n\nMkDocs pages must be authored in [Markdown][md], a lightweight markup language\nwhich results in easy-to-read, easy-to-write plain text documents that can be\nconverted to valid HTML documents in a predictable manner.\n\nMkDocs uses the [Python-Markdown] library to render Markdown documents to HTML.\nPython-Markdown is almost completely compliant with the [reference\nimplementation][md], although there are a few very minor [differences].\n\nIn addition to the base Markdown [syntax] which is common across all Markdown\nimplementations, MkDocs includes support for extending the Markdown syntax with\nPython-Markdown [extensions]. See the MkDocs' [markdown_extensions]\nconfiguration setting for details on how to enable extensions.\n\nMkDocs includes some extensions by default, which are highlighted below."
+          }
+        ],
+        "retrieved_images": [],
+        "memories": [],
+        "summary": ""
+      }
+    },
+    {
+      "id": "Q5",
+      "tag": "No tool \u2014 Verbatim Mandatory",
+      "passed": true,
+      "gate_reason": "tools=[], answer_len=849",
+      "trace": {
+        "thread_id": "eval-q5",
+        "user_id": "eval-user",
+        "message": "Hi, what can you help me with?",
+        "answer": "I am your MkDocs Guide Agent, an expert assistant for the MkDocs static site generator and timezone-aware date/time queries. \n\nI can help you with:\n- **MkDocs Configuration:** Setting up and structuring your `mkdocs.yml` (including `site_name`, `nav`, `theme`, `plugins`, and `copyright` notices).\n- **Writing Documentation:** Formatting pages using standard Markdown or MkDocs-specific extensions.\n- **Themes & Customization:** Customizing default themes (like `mkdocs` or `readthedocs`) or overriding templates via `custom_dir`.\n- **CLI & Deployment:** Using commands like `mkdocs serve` and `mkdocs build`, and deploying your site to GitHub Pages, GitLab Pages, or other static hosts.\n- **Date & Time Queries:** Retrieving the current time and date in any IANA timezone.\n\nWhenever you have a question or need configuration help, just let me know!",
+        "tool_calls": [],
+        "retrieved_images": [],
+        "memories": [],
+        "summary": ""
+      }
+    },
+    {
+      "id": "Q6",
+      "tag": "Bonus 1 \u2014 Multimodal Image Search",
+      "passed": true,
+      "gate_reason": "tools=['search_mkdocs_docs', 'search_mkdocs_docs'], matched_images=['assets/indexed_img/search.png', 'assets/indexed_img/multipage.png', 'assets/indexed_img/screenshot.png', 'assets/indexed_img/readthedocs.png'], mentioned_in_answer=True",
+      "trace": {
+        "thread_id": "eval-q6",
+        "user_id": "eval-user",
+        "message": "What does the default MkDocs initial site layout look like? Show me any relevant screenshot from the docs.",
+        "answer": "The default MkDocs site layout (using the default `mkdocs` theme) features a top navigation/header bar containing the site name and search, a sidebar or top-level navigation list (depending on the layout and pages present), and the main content area where your rendered Markdown pages appear.\n\nAccording to the documentation files (`getting-started.md` and `user-guide/writing-your-docs.md`), here is the relevant screenshot showing the live MkDocs server with the default layout:\n\n- **Source:** `img/screenshot.png`\n- **Image Path:** `assets/indexed_img/screenshot.png`\n- **Alt Text:** \"Screenshot; The MkDocs live server\"\n\n*(Note: Depending on your theme, such as `mkdocs` or `readthedocs`, the layout will adjust accordingly. For example, the `readthedocs` theme places a sidebar navigation list on the left and the main content area on the right).*",
+        "tool_calls": [
+          {
+            "id": "call_17475649461871825086",
+            "name": "search_mkdocs_docs",
+            "args": {
+              "query": "default site layout screenshot initial site layout"
+            },
+            "output": "[Retrieved MkDocs Documentation Chunks]\n\n--- Chunk 1 | source: user-guide/writing-your-docs.md | section: Writing your docs > File layout > Configure Pages and Navigation | cosine: 0.6331 ---\n[Writing your docs > File layout > Configure Pages and Navigation]\n### Configure Pages and Navigation\n\nThe [nav](configuration.md#nav) configuration setting in your `mkdocs.yml` file\ndefines which pages are included in the global site navigation menu as well as\nthe structure of that menu. If not provided, the navigation will be\nautomatically created by discovering all the Markdown files in the\n[documentation directory](configuration.md#docs_dir). An automatically created\nnavigation configuration will always be sorted alphanumerically by file name\n(except that index files will always be listed first within a sub-section). You\nwill need to manually define your navigation configuration if you would like\nyour navigation menu sorted differently.\n\nA minimal navigation configuration could look like this:\n\n```yaml\nnav:\n  - index.md\n  - about.md\n```\n\nAll paths in the navigation configuration must be relative to the `docs_dir`\nconfiguration option. If that option is set to the default value, `docs`, the\nsource files for the above configuration would be located at `docs/index.md` and\n`docs/about.md`.\n\n--- Chunk 2 | source: user-guide/configuration.md | section: Configuration > Documentation layout > nav | cosine: 0.6287 ---\n[Configuration > Documentation layout > nav]\n### nav\n\nThis setting is used to determine the format and layout of the global navigation\nfor the site. A minimal navigation configuration could look like this:\n\n```yaml\nnav:\n  - 'index.md'\n  - 'about.md'\n```\n\nAll paths in the navigation configuration must be relative to the\n[`docs_dir`](#docs_dir) configuration option. See the section on [configuring\npages and navigation] for a more detailed breakdown, including how to create\nsub-sections.\n\nNavigation items may also include links to external sites. While titles are\noptional for internal links, they are required for external links. An external\nlink may be a full URL or a relative URL. Any path which is not found in the\nfiles is assumed to be an external link. See the section about [Meta-Data] on\nhow MkDocs determines the page title of a document.\n\n```yaml\nnav:\n  - Introduction: 'index.md'\n  - 'about.md'\n  - 'Issue Tracker': 'https://example.com/'\n```\n\nIn the above example, the first two items point to local files while the third\npoints to an external site.\n\n--- Chunk 3 | source: user-guide/configuration.md | section: Configuration > Build directories > site_dir | cosine: 0.6278 ---\n[Configuration > Build directories > site_dir]\n### site_dir\n\nThe directory where the output HTML and other files are created. This can either\nbe a relative directory, in which case it is resolved relative to the directory\ncontaining your configuration file, or it can be an absolute directory path from\nthe root of your local file system.\n\n**default**: `'site'`\n\n> NOTE:\n> If you are using source code control you will normally want to ensure that\n> your *build output* files are not committed into the repository, and only\n> keep the *source* files under version control. For example, if using `git`\n> you might add the following line to your `.gitignore` file:\n>\n> ```text\n> site/\n> ```\n>\n> If you're using another source code control tool, you'll want to check its\n> documentation on how to ignore specific directories.\n\n--- Chunk 4 | source: user-guide/configuration.md | section: Configuration > Project information > site_url | cosine: 0.6274 ---\n[Configuration > Project information > site_url]\n### site_url\n\nSet the canonical URL of the site. This will add a `link` tag with the\n`canonical` URL to the `head` section of each HTML page. If the 'root' of the\nMkDocs site will be within a subdirectory of a domain, be sure to include that\nsubdirectory in the setting (`https://example.com/foo/`).\n\nThis setting is also used for `mkdocs serve`: the server will be mounted onto a\npath taken from the path component of the URL, e.g. `some/page.md` will be\nserved from `http://127.0.0.1:8000/foo/some/page/` to mimic the expected remote\nlayout.\n\n**default**: `null`\n\n[Relevant Documentation Images]\n- Image 1: source=img/search.png | image_path=assets/indexed_img/search.png | alt_text=\"Screenshot\" | referenced_in=getting-started.md | cosine=0.4302\n- Image 2: source=img/multipage.png | image_path=assets/indexed_img/multipage.png | alt_text=\"Screenshot\" | referenced_in=getting-started.md | cosine=0.4295"
+          },
+          {
+            "id": "call_18052824723401114366",
+            "name": "search_mkdocs_docs",
+            "args": {
+              "query": "getting-started layout screenshot"
+            },
+            "output": "[Retrieved MkDocs Documentation Chunks]\n\n--- Chunk 1 | source: user-guide/writing-your-docs.md | section: Writing your docs | cosine: 0.6738 ---\n[Writing your docs]\n# Writing your docs\n\nHow to layout and write your Markdown source files.\n\n---\n\n--- Chunk 2 | source: user-guide/writing-your-docs.md | section: Writing your docs > File layout | cosine: 0.6661 ---\n[Writing your docs > File layout]\n## File layout\n\nYour documentation source should be written as regular Markdown files (see\n[Writing with Markdown](#writing-with-markdown) below), and placed in the\n[documentation directory](configuration.md#docs_dir). By default, this directory\nwill be named `docs` and will exist at the top level of your project, alongside\nthe `mkdocs.yml` configuration file.\n\nThe simplest project you can create will look something like this:\n\n```text\nmkdocs.yml\ndocs/\n    index.md\n```\n\nBy convention your project homepage should be named `index.md` (see [Index\npages](#index-pages) below for details). Any of the following file\nextensions may be used for your Markdown source files: `markdown`, `mdown`,\n`mkdn`, `mkd`, `md`. All Markdown files included in your documentation\ndirectory will be rendered in the built site regardless of any settings.\n\nNOTE:\nFiles and directories with names which begin with a dot (for example: `.foo.md` or `.bar/baz.md`) are ignored by MkDocs. This can be overridden with the [`exclude_docs` config](configuration.md#exclude_docs).\n\nYou can also create multi-page documentation, by creating several Markdown\nfiles:\n\n--- Chunk 3 | source: user-guide/README.md | section: User Guide | cosine: 0.6617 ---\n[User Guide]\n# User Guide\n\nBuilding Documentation with MkDocs\n\n---\n\nThe MkDocs User Guide provides documentation for users of MkDocs. See\n[Getting Started] for an introductory tutorial. You can jump directly to a\npage listed below, or use the *next* and *previous* buttons in the navigation\nbar at the top of the page to move through the documentation in order.\n\n- [Installation](installation.md)\n- [Writing Your Docs](writing-your-docs.md)\n- [Choosing Your Theme](choosing-your-theme.md)\n- [Customizing Your Theme](customizing-your-theme.md)\n- [Localizing Your Theme](localizing-your-theme.md)\n- [Configuration](configuration.md)\n- [Command Line Interface](cli.md)\n- [Deploying Your Docs](deploying-your-docs.md)\n\n[Getting Started]: ../getting-started.md\n\n--- Chunk 4 | source: user-guide/writing-your-docs.md | section: Writing your docs > File layout > Configure Pages and Navigation | cosine: 0.6476 ---\n[Writing your docs > File layout > Configure Pages and Navigation]\n### Configure Pages and Navigation\n\nThe [nav](configuration.md#nav) configuration setting in your `mkdocs.yml` file\ndefines which pages are included in the global site navigation menu as well as\nthe structure of that menu. If not provided, the navigation will be\nautomatically created by discovering all the Markdown files in the\n[documentation directory](configuration.md#docs_dir). An automatically created\nnavigation configuration will always be sorted alphanumerically by file name\n(except that index files will always be listed first within a sub-section). You\nwill need to manually define your navigation configuration if you would like\nyour navigation menu sorted differently.\n\nA minimal navigation configuration could look like this:\n\n```yaml\nnav:\n  - index.md\n  - about.md\n```\n\nAll paths in the navigation configuration must be relative to the `docs_dir`\nconfiguration option. If that option is set to the default value, `docs`, the\nsource files for the above configuration would be located at `docs/index.md` and\n`docs/about.md`.\n\n[Relevant Documentation Images]\n- Image 1: source=img/screenshot.png | image_path=assets/indexed_img/screenshot.png | alt_text=\"Screenshot; The MkDocs live server\" | referenced_in=user-guide/writing-your-docs.md, getting-started.md | cosine=0.4399\n- Image 2: source=img/readthedocs.png | image_path=assets/indexed_img/readthedocs.png | alt_text=\"ReadTheDocs; Screenshot\" | referenced_in=user-guide/choosing-your-theme.md, getting-started.md | cosine=0.4373"
+          }
+        ],
+        "retrieved_images": [
+          {
+            "source": "img/search.png",
+            "image_path": "assets/indexed_img/search.png",
+            "alt_text": "Screenshot",
+            "referenced_in": "getting-started.md",
+            "similarity": 0.4302
+          },
+          {
+            "source": "img/multipage.png",
+            "image_path": "assets/indexed_img/multipage.png",
+            "alt_text": "Screenshot",
+            "referenced_in": "getting-started.md",
+            "similarity": 0.4295
+          },
+          {
+            "source": "img/screenshot.png",
+            "image_path": "assets/indexed_img/screenshot.png",
+            "alt_text": "Screenshot; The MkDocs live server",
+            "referenced_in": "user-guide/writing-your-docs.md, getting-started.md",
+            "similarity": 0.4399
+          },
+          {
+            "source": "img/readthedocs.png",
+            "image_path": "assets/indexed_img/readthedocs.png",
+            "alt_text": "ReadTheDocs; Screenshot",
+            "referenced_in": "user-guide/choosing-your-theme.md, getting-started.md",
+            "similarity": 0.4373
+          }
+        ],
+        "memories": [],
+        "summary": ""
+      }
+    },
+    {
+      "id": "Q7",
+      "tag": "Cross-Thread Long-Term Memory + Tool Chaining",
+      "passed": true,
+      "gate_reason": "memories_t1=['User lives in Cairo and is building an MkDocs documentation site.'], t2_tool_calls=[('get_time', {'timezone': 'Africa/Cairo'})]",
+      "turns": [
+        {
+          "thread_id": "mem-1",
+          "user_id": "ahmed",
+          "message": "Hi, I live in Cairo and I'm building an MkDocs documentation site.",
+          "answer": "Hello! It's great to meet you. Since you're in Cairo and building an MkDocs site, I can help you with anything related to configuring `mkdocs.yml`, writing Markdown, setting up themes and navigation, handling copyright notices with the current year, or deploying your documentation. \n\nWhat part of your MkDocs site are you working on right now?",
+          "tool_calls": [],
+          "retrieved_images": [],
+          "memories": [
+            "User lives in Cairo and is building an MkDocs documentation site."
+          ],
+          "summary": ""
+        },
+        {
+          "thread_id": "mem-2",
+          "user_id": "ahmed",
+          "message": "What time is it where I live?",
+          "answer": "It is currently 1:28 PM (EET) on Monday, December 7, 2026, in Cairo.",
+          "tool_calls": [
+            {
+              "id": "call_13076683150718191591",
+              "name": "get_time",
+              "args": {
+                "timezone": "Africa/Cairo"
+              },
+              "output": "Timezone: Africa/Cairo | Weekday: Monday | Date: 2026-12-07 (December 07, 2026) | Year: 2026 | Time: 13:28:17 EET"
+            }
+          ],
+          "retrieved_images": [],
+          "memories": [
+            "User lives in Cairo and is building an MkDocs documentation site."
+          ],
+          "summary": ""
+        }
+      ]
+    }
+  ]
+}

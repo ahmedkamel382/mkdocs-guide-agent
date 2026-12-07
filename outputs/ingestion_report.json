@@ -1,0 +1,471 @@
+{
+  "embedding_model": "gemini-embedding-2",
+  "embedding_dims": 768,
+  "collection_name": "mkdocs_multimodal",
+  "distance_space": "cosine",
+  "counts": {
+    "total": 147,
+    "text": 136,
+    "image": 11
+  },
+  "corpus_files": [
+    {
+      "file": "user-guide/choosing-your-theme.md",
+      "chars": 8672,
+      "h1": 1,
+      "h2": 3,
+      "h3": 0,
+      "admonitions_or_notes": 0,
+      "html_tags": 10,
+      "inline_links": 2,
+      "ref_link_defs": 11,
+      "fenced_code_blocks": 6,
+      "image_refs": 4,
+      "chunks": 10
+    },
+    {
+      "file": "user-guide/cli.md",
+      "chars": 159,
+      "h1": 1,
+      "h2": 0,
+      "h3": 0,
+      "admonitions_or_notes": 0,
+      "html_tags": 0,
+      "inline_links": 0,
+      "ref_link_defs": 0,
+      "fenced_code_blocks": 0,
+      "image_refs": 0,
+      "chunks": 1
+    },
+    {
+      "file": "user-guide/configuration.md",
+      "chars": 43559,
+      "h1": 1,
+      "h2": 9,
+      "h3": 32,
+      "admonitions_or_notes": 12,
+      "html_tags": 12,
+      "inline_links": 26,
+      "ref_link_defs": 25,
+      "fenced_code_blocks": 59,
+      "image_refs": 0,
+      "chunks": 65
+    },
+    {
+      "file": "user-guide/customizing-your-theme.md",
+      "chars": 8308,
+      "h1": 1,
+      "h2": 2,
+      "h3": 2,
+      "admonitions_or_notes": 0,
+      "html_tags": 5,
+      "inline_links": 2,
+      "ref_link_defs": 12,
+      "fenced_code_blocks": 9,
+      "image_refs": 0,
+      "chunks": 11
+    },
+    {
+      "file": "user-guide/deploying-your-docs.md",
+      "chars": 9434,
+      "h1": 1,
+      "h2": 5,
+      "h3": 3,
+      "admonitions_or_notes": 0,
+      "html_tags": 0,
+      "inline_links": 1,
+      "ref_link_defs": 20,
+      "fenced_code_blocks": 7,
+      "image_refs": 0,
+      "chunks": 14
+    },
+    {
+      "file": "user-guide/installation.md",
+      "chars": 3229,
+      "h1": 1,
+      "h2": 2,
+      "h3": 2,
+      "admonitions_or_notes": 3,
+      "html_tags": 0,
+      "inline_links": 1,
+      "ref_link_defs": 7,
+      "fenced_code_blocks": 7,
+      "image_refs": 1,
+      "chunks": 6
+    },
+    {
+      "file": "user-guide/localizing-your-theme.md",
+      "chars": 1993,
+      "h1": 1,
+      "h2": 4,
+      "h3": 0,
+      "admonitions_or_notes": 0,
+      "html_tags": 0,
+      "inline_links": 2,
+      "ref_link_defs": 4,
+      "fenced_code_blocks": 2,
+      "image_refs": 0,
+      "chunks": 5
+    },
+    {
+      "file": "user-guide/README.md",
+      "chars": 743,
+      "h1": 1,
+      "h2": 0,
+      "h3": 0,
+      "admonitions_or_notes": 0,
+      "html_tags": 0,
+      "inline_links": 8,
+      "ref_link_defs": 1,
+      "fenced_code_blocks": 0,
+      "image_refs": 0,
+      "chunks": 1
+    },
+    {
+      "file": "user-guide/writing-your-docs.md",
+      "chars": 19338,
+      "h1": 1,
+      "h2": 2,
+      "h3": 6,
+      "admonitions_or_notes": 0,
+      "html_tags": 2,
+      "inline_links": 11,
+      "ref_link_defs": 15,
+      "fenced_code_blocks": 24,
+      "image_refs": 1,
+      "chunks": 23
+    }
+  ],
+  "chunk_stats": {
+    "total_chunks": 136,
+    "min_chars": 67,
+    "mean_chars": 733.59,
+    "median_chars": 760.5,
+    "max_chars": 1199,
+    "unclosed_fences_raw": 0,
+    "unclosed_fences_cleaned": 0
+  },
+  "cleaning_examples": [
+    {
+      "category": "Raw HTML Tags & Image Alt Preservation",
+      "source": "user-guide/choosing-your-theme.md",
+      "before": "<div id=\"mkdocs-theme-images\" class=\"carousel slide carousel-fade\" data-bs-ride=\"carousel\">\n  <div class=\"carousel-inner\">\n    <div class=\"carousel-item active\">\n      <img src=\"../../img/mkdocs_theme_light_mode.png\" class=\"d-block w-100\" alt=\"MkDocs theme in light mode\">\n    </div>\n    <div class=\"carousel-item\">\n      <img src=\"../../img/mkdocs_theme_dark_mode.png\" class=\"d-block w-100\" alt=\"MkDocs theme in dark mode\">\n    </div>\n  </div>\n</div>",
+      "after": "[Image: MkDocs theme in light mode]\n\n      [Image: MkDocs theme in dark mode]"
+    },
+    {
+      "category": "Blockquote NOTE Admonition & Image Normalization",
+      "source": "user-guide/installation.md",
+      "before": "> NOTE:\n> If you are installing Python on Windows, be sure to check the box to have\n> Python added to your PATH if the installer offers such an option (it's\n> normally off by default).\n>\n> ![Add Python to PATH](../img/win-py-install.png)",
+      "after": "Note:\nIf you are installing Python on Windows, be sure to check the box to have\nPython added to your PATH if the installer offers such an option (it's\nnormally off by default).\n\n[Image: Add Python to PATH]"
+    },
+    {
+      "category": "MkDocs `!!! note` Admonition + Protected YAML Code Fence",
+      "source": "cleaner verification (standard MkDocs admonition syntax)",
+      "before": "!!! note \"Navigation Order\"\n    Pages listed under `nav:` preserve your exact order.\n\n```yaml\nnav:\n  - Home: index.md\n  - About: about.md\n```",
+      "after": "Note (Navigation Order): Pages listed under `nav:` preserve your exact order.\n\n```yaml\nnav:\n  - Home: index.md\n  - About: about.md\n```"
+    }
+  ],
+  "indexed_images": [
+    {
+      "id": "image::img_color_mode_toggle_menu",
+      "source": "img/color_mode_toggle_menu.png",
+      "original_ext": ".png",
+      "image_path": "assets/indexed_img/color_mode_toggle_menu.png",
+      "width": 239,
+      "height": 178,
+      "alt_text": "color mode toggle menu",
+      "referenced_in": "user-guide/choosing-your-theme.md"
+    },
+    {
+      "id": "image::img_initial-layout",
+      "source": "img/initial-layout.png",
+      "original_ext": ".png",
+      "image_path": "assets/indexed_img/initial-layout.png",
+      "width": 346,
+      "height": 105,
+      "alt_text": "The initial MkDocs layout",
+      "referenced_in": "getting-started.md"
+    },
+    {
+      "id": "image::img_mkdocs_theme_dark_mode",
+      "source": "img/mkdocs_theme_dark_mode.png",
+      "original_ext": ".png",
+      "image_path": "assets/indexed_img/mkdocs_theme_dark_mode.png",
+      "width": 1238,
+      "height": 964,
+      "alt_text": "MkDocs theme in dark mode",
+      "referenced_in": "user-guide/choosing-your-theme.md"
+    },
+    {
+      "id": "image::img_mkdocs_theme_light_mode",
+      "source": "img/mkdocs_theme_light_mode.png",
+      "original_ext": ".png",
+      "image_path": "assets/indexed_img/mkdocs_theme_light_mode.png",
+      "width": 1238,
+      "height": 964,
+      "alt_text": "MkDocs theme in light mode",
+      "referenced_in": "user-guide/choosing-your-theme.md"
+    },
+    {
+      "id": "image::img_multipage",
+      "source": "img/multipage.png",
+      "original_ext": ".png",
+      "image_path": "assets/indexed_img/multipage.png",
+      "width": 1037,
+      "height": 217,
+      "alt_text": "Screenshot",
+      "referenced_in": "getting-started.md"
+    },
+    {
+      "id": "image::img_plugin-events",
+      "source": "img/plugin-events.svg",
+      "original_ext": ".svg",
+      "image_path": "assets/indexed_img/plugin-events.png",
+      "width": 1464,
+      "height": 4962,
+      "alt_text": "Plugin Events",
+      "referenced_in": "docs/img (unreferenced)"
+    },
+    {
+      "id": "image::img_readthedocs",
+      "source": "img/readthedocs.png",
+      "original_ext": ".png",
+      "image_path": "assets/indexed_img/readthedocs.png",
+      "width": 700,
+      "height": 445,
+      "alt_text": "ReadTheDocs; Screenshot",
+      "referenced_in": "user-guide/choosing-your-theme.md, getting-started.md"
+    },
+    {
+      "id": "image::img_screenshot",
+      "source": "img/screenshot.png",
+      "original_ext": ".png",
+      "image_path": "assets/indexed_img/screenshot.png",
+      "width": 1037,
+      "height": 697,
+      "alt_text": "Screenshot; The MkDocs live server",
+      "referenced_in": "user-guide/writing-your-docs.md, getting-started.md"
+    },
+    {
+      "id": "image::img_search",
+      "source": "img/search.png",
+      "original_ext": ".png",
+      "image_path": "assets/indexed_img/search.png",
+      "width": 1003,
+      "height": 698,
+      "alt_text": "Screenshot",
+      "referenced_in": "getting-started.md"
+    },
+    {
+      "id": "image::img_site-name",
+      "source": "img/site-name.png",
+      "original_ext": ".png",
+      "image_path": "assets/indexed_img/site-name.png",
+      "width": 252,
+      "height": 122,
+      "alt_text": "The site_name setting",
+      "referenced_in": "getting-started.md"
+    },
+    {
+      "id": "image::img_win-py-install",
+      "source": "img/win-py-install.png",
+      "original_ext": ".png",
+      "image_path": "assets/indexed_img/win-py-install.png",
+      "width": 461,
+      "height": 171,
+      "alt_text": "Add Python to PATH",
+      "referenced_in": "user-guide/installation.md"
+    }
+  ],
+  "skipped_images": [
+    {
+      "source": "img/plugin-events.py",
+      "reason": "Unsupported non-image extension '.py'"
+    }
+  ],
+  "distance_geometry": {
+    "query": "How do I add a page to the navigation?",
+    "collection_space": "cosine",
+    "l2_norm_stats": {
+      "count": 136,
+      "min": 0.999999,
+      "mean": 1.0,
+      "max": 1.000001,
+      "query_norm": 1.0
+    },
+    "top_k_cosine_ids": [
+      "text::user-guide_writing-your-docs_md::0004",
+      "text::user-guide_configuration_md::0017",
+      "text::user-guide_writing-your-docs_md::0006",
+      "text::user-guide_writing-your-docs_md::0005",
+      "text::user-guide_configuration_md::0019"
+    ],
+    "top_k_dot_ids": [
+      "text::user-guide_writing-your-docs_md::0004",
+      "text::user-guide_configuration_md::0017",
+      "text::user-guide_writing-your-docs_md::0006",
+      "text::user-guide_writing-your-docs_md::0005",
+      "text::user-guide_configuration_md::0019"
+    ],
+    "top_k_l2_ids": [
+      "text::user-guide_writing-your-docs_md::0004",
+      "text::user-guide_configuration_md::0017",
+      "text::user-guide_writing-your-docs_md::0006",
+      "text::user-guide_writing-your-docs_md::0005",
+      "text::user-guide_configuration_md::0019"
+    ],
+    "top_k_l1_ids": [
+      "text::user-guide_writing-your-docs_md::0004",
+      "text::user-guide_configuration_md::0017",
+      "text::user-guide_writing-your-docs_md::0006",
+      "text::user-guide_writing-your-docs_md::0005",
+      "text::user-guide_configuration_md::0019"
+    ],
+    "cos_dot_rank_identical": true,
+    "cos_l2_rank_identical": true,
+    "cos_l1_rank_identical": true,
+    "max_dot_cos_diff": 1e-06,
+    "max_l2sq_identity_err": 1e-06,
+    "comparison_table": [
+      {
+        "rank": 1,
+        "id": "text::user-guide_writing-your-docs_md::0004",
+        "source": "user-guide/writing-your-docs.md",
+        "breadcrumb": "Writing your docs > File layout > Configure Pages and Navigation",
+        "cosine": 0.769858,
+        "dot": 0.769858,
+        "l2": 0.678443,
+        "l2_sq": 0.460285,
+        "two_minus_2cos": 0.460285,
+        "identity_error": 0.0,
+        "l1": 14.857237
+      },
+      {
+        "rank": 2,
+        "id": "text::user-guide_configuration_md::0017",
+        "source": "user-guide/configuration.md",
+        "breadcrumb": "Configuration > Documentation layout > nav",
+        "cosine": 0.736261,
+        "dot": 0.736262,
+        "l2": 0.726276,
+        "l2_sq": 0.527478,
+        "two_minus_2cos": 0.527477,
+        "identity_error": 0.0,
+        "l1": 15.944102
+      },
+      {
+        "rank": 3,
+        "id": "text::user-guide_writing-your-docs_md::0006",
+        "source": "user-guide/writing-your-docs.md",
+        "breadcrumb": "Writing your docs > File layout > Configure Pages and Navigation",
+        "cosine": 0.724773,
+        "dot": 0.724773,
+        "l2": 0.741926,
+        "l2_sq": 0.550455,
+        "two_minus_2cos": 0.550454,
+        "identity_error": 0.0,
+        "l1": 16.322869
+      },
+      {
+        "rank": 4,
+        "id": "text::user-guide_writing-your-docs_md::0005",
+        "source": "user-guide/writing-your-docs.md",
+        "breadcrumb": "Writing your docs > File layout > Configure Pages and Navigation",
+        "cosine": 0.707421,
+        "dot": 0.707421,
+        "l2": 0.764956,
+        "l2_sq": 0.585158,
+        "two_minus_2cos": 0.585158,
+        "identity_error": 0.0,
+        "l1": 16.696293
+      },
+      {
+        "rank": 5,
+        "id": "text::user-guide_configuration_md::0019",
+        "source": "user-guide/configuration.md",
+        "breadcrumb": "Configuration > Documentation layout > nav",
+        "cosine": 0.696838,
+        "dot": 0.696839,
+        "l2": 0.778668,
+        "l2_sq": 0.606324,
+        "two_minus_2cos": 0.606324,
+        "identity_error": 0.0,
+        "l1": 17.194646
+      }
+    ]
+  },
+  "quality_gate_1": {
+    "nav_query": "How do I add a page to the navigation?",
+    "top_hits": [
+      {
+        "rank": 1,
+        "source": "user-guide/writing-your-docs.md",
+        "breadcrumb": "Writing your docs > File layout > Configure Pages and Navigation",
+        "similarity": 0.7699
+      },
+      {
+        "rank": 2,
+        "source": "user-guide/configuration.md",
+        "breadcrumb": "Configuration > Documentation layout > nav",
+        "similarity": 0.7363
+      },
+      {
+        "rank": 3,
+        "source": "user-guide/writing-your-docs.md",
+        "breadcrumb": "Writing your docs > File layout > Configure Pages and Navigation",
+        "similarity": 0.7248
+      },
+      {
+        "rank": 4,
+        "source": "user-guide/writing-your-docs.md",
+        "breadcrumb": "Writing your docs > File layout > Configure Pages and Navigation",
+        "similarity": 0.7074
+      }
+    ],
+    "image_query": "What does the default MkDocs initial site layout look like? Show me any relevant screenshot from the docs.",
+    "top_image_scores": [
+      {
+        "rank": 1,
+        "source": "img/readthedocs.png",
+        "image_path": "assets/indexed_img/readthedocs.png",
+        "alt_text": "ReadTheDocs; Screenshot",
+        "similarity": 0.515
+      },
+      {
+        "rank": 2,
+        "source": "img/screenshot.png",
+        "image_path": "assets/indexed_img/screenshot.png",
+        "alt_text": "Screenshot; The MkDocs live server",
+        "similarity": 0.5093
+      },
+      {
+        "rank": 3,
+        "source": "img/mkdocs_theme_light_mode.png",
+        "image_path": "assets/indexed_img/mkdocs_theme_light_mode.png",
+        "alt_text": "MkDocs theme in light mode",
+        "similarity": 0.4952
+      },
+      {
+        "rank": 4,
+        "source": "img/mkdocs_theme_dark_mode.png",
+        "image_path": "assets/indexed_img/mkdocs_theme_dark_mode.png",
+        "alt_text": "MkDocs theme in dark mode",
+        "similarity": 0.492
+      },
+      {
+        "rank": 5,
+        "source": "img/search.png",
+        "image_path": "assets/indexed_img/search.png",
+        "alt_text": "Screenshot",
+        "similarity": 0.4849
+      },
+      {
+        "rank": 6,
+        "source": "img/multipage.png",
+        "image_path": "assets/indexed_img/multipage.png",
+        "alt_text": "Screenshot",
+        "similarity": 0.4771
+      }
+    ]
+  }
+}

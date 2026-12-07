@@ -1,0 +1,12 @@
+access_token
+.env
+.venv/
+mkdocs/
+chroma_db/
+state_db/
+.cache/
+__pycache__/
+*.pyc
+.pytest_cache/
+.idea/
+.ipynb_checkpoints/
