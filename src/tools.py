@@ -41,13 +41,20 @@ def retrieve_mkdocs_context(
     min_image_sim: float = IMAGE_MIN_SIM,
 ) -> dict[str, Any]:
     """Retrieve structured top-k text chunks and cross-modal image hits from ChromaDB."""
+    clean_query = (query or "").strip()
+    if not clean_query:
+        return {
+            "query": "",
+            "text_hits": [],
+            "image_hits": [],
+        }
     embedder = get_embedder()
     db = get_vectordb()
-    query_vec = embedder.embed_text(query)
+    query_vec = embedder.embed_text(clean_query)
     text_hits = db.query_text(query_vec, k=k_text)
     image_hits = db.query_images(query_vec, k=k_images, min_sim=min_image_sim)
     return {
-        "query": query,
+        "query": clean_query,
         "text_hits": text_hits,
         "image_hits": image_hits,
     }
@@ -95,7 +102,15 @@ def search_mkdocs_docs(query: str) -> str:
     deployment, writing Markdown pages, or visual layout screenshots.
     Include "MkDocs" in your query when searching for layout or theme screenshots.
     """
-    retrieval = retrieve_mkdocs_context(query=query, k_text=4, k_images=2, min_image_sim=IMAGE_MIN_SIM)
+    clean_query = (query or "").strip()
+    if not clean_query:
+        return (
+            "Error: Search query cannot be empty. Please provide a non-empty "
+            "MkDocs documentation query."
+        )
+    retrieval = retrieve_mkdocs_context(
+        query=clean_query, k_text=4, k_images=2, min_image_sim=IMAGE_MIN_SIM
+    )
     return format_retrieval_for_llm(retrieval)
 
 
@@ -113,7 +128,7 @@ def get_time(timezone: str = "UTC") -> str:
 
     try:
         tz_obj = ZoneInfo(tz_clean)
-    except ZoneInfoNotFoundError:
+    except (ZoneInfoNotFoundError, ValueError, KeyError):
         return (
             f"Error: Unknown timezone '{timezone}'. Please use a valid IANA "
             "timezone identifier such as 'UTC', 'Africa/Cairo', "

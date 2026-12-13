@@ -133,7 +133,9 @@ class GeminiMultimodalEmbedder:
 
     def embed_text(self, text: str, save: bool = True) -> list[float]:
         """Embed a single text string into a unit-normalized 768-d vector."""
-        normalized_text = text.strip()
+        normalized_text = (text or "").strip()
+        if not normalized_text:
+            raise ValueError("Cannot embed empty or whitespace-only text.")
         key = self._cache_key("text", normalized_text.encode("utf-8"))
         if key in self._cache:
             self.cache_hits += 1

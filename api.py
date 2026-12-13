@@ -9,25 +9,28 @@ Endpoints:
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
+import threading
 from typing import Any
 
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from src.agent import build_agent, get_thread_trace, run_agent_turn
 from src.config import STATE_DB_PATH, get_runtime_models
 from src.tools import get_vectordb
 
 _RUNTIME: dict[str, Any] = {}
+_RUNTIME_LOCK = threading.Lock()
 
 
 def _ensure_agent() -> tuple[Any, Any]:
-    if "graph" not in _RUNTIME:
-        graph, store, conn = build_agent(db_path=STATE_DB_PATH)
-        _RUNTIME["graph"] = graph
-        _RUNTIME["store"] = store
-        _RUNTIME["conn"] = conn
-    return _RUNTIME["graph"], _RUNTIME["store"]
+    with _RUNTIME_LOCK:
+        if "graph" not in _RUNTIME:
+            graph, store, conn = build_agent(db_path=STATE_DB_PATH)
+            _RUNTIME["graph"] = graph
+            _RUNTIME["store"] = store
+            _RUNTIME["conn"] = conn
+        return _RUNTIME["graph"], _RUNTIME["store"]
 
 
 @asynccontextmanager
@@ -55,6 +58,20 @@ class ChatRequest(BaseModel):
     message: str = Field(..., min_length=1, description="User query or message")
     thread_id: str = Field(default="default", description="Conversation thread ID")
     user_id: str = Field(default="default", description="User ID for long-term memory")
+
+    @field_validator("message")
+    @classmethod
+    def _validate_message(cls, v: str) -> str:
+        stripped = v.strip()
+        if not stripped:
+            raise ValueError("message must not be empty or whitespace-only")
+        return stripped
+
+    @field_validator("thread_id", "user_id")
+    @classmethod
+    def _normalize_ids(cls, v: str) -> str:
+        stripped = (v or "").strip()
+        return stripped or "default"
 
 
 class ChatResponse(BaseModel):

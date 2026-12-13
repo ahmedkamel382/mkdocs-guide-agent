@@ -106,6 +106,147 @@ def parse_retrieved_images(tool_output: str) -> list[dict[str, Any]]:
     return images
 
 
+def _is_non_fact_response(text: str) -> bool:
+    """Return True if the helper model indicated no lasting personal facts were present."""
+    cleaned = text.strip().strip("\"'`*_-").strip()
+    if not cleaned:
+        return True
+    lower = cleaned.lower()
+    normalized = re.sub(r"[\s\.,;:!\?]+$", "", lower).strip()
+    if normalized in {"none", "n/a", "na", "null", "nil", "nothing", "no", "no facts"}:
+        return True
+    if re.match(r"^none\b", lower):
+        return True
+    non_fact_phrases = (
+        "no personal fact",
+        "no lasting personal fact",
+        "no lasting fact",
+        "no user fact",
+        "no new personal fact",
+        "no new fact",
+        "no relevant personal fact",
+        "no relevant fact",
+        "no facts",
+        "does not contain",
+        "doesn't contain",
+        "do not contain",
+        "don't contain",
+        "there are no personal",
+        "there is no personal",
+        "no information about the user",
+        "nothing to remember",
+    )
+    return any(phrase in lower for phrase in non_fact_phrases)
+
+
+def _sanitize_messages_for_gemini(messages: list[BaseMessage]) -> list[BaseMessage]:
+    """Sanitize conversation history so Gemini turn/function-call ordering is always valid.
+
+    Enforces:
+      - Conversation starts with a HumanMessage (drops leading AIMessage / ToolMessage).
+      - Drops empty AIMessages that have neither text content nor tool_calls.
+      - Drops dangling AIMessage(tool_calls) not immediately followed by matching ToolMessage(s).
+      - Drops orphaned ToolMessages not immediately preceded by a matching AIMessage(tool_calls).
+      - Ensures AIMessage(tool_calls) only follows HumanMessage or ToolMessage (never plain AIMessage).
+      - Merges consecutive HumanMessages (e.g., after a prior failed turn) and consecutive plain AIMessages.
+    """
+    out: list[BaseMessage] = []
+    i = 0
+    n = len(messages)
+
+    while i < n:
+        msg = messages[i]
+
+        # Skip embedded SystemMessages (agent_node prepends the authoritative SystemMessage)
+        if isinstance(msg, SystemMessage):
+            i += 1
+            continue
+
+        # HumanMessage: merge consecutive unanswered HumanMessages
+        if isinstance(msg, HumanMessage):
+            curr_txt = extract_text_content(msg.content)
+            if out and isinstance(out[-1], HumanMessage):
+                prev_txt = extract_text_content(out[-1].content)
+                if prev_txt and curr_txt:
+                    merged = f"{prev_txt}\n\n{curr_txt}"
+                else:
+                    merged = curr_txt or prev_txt
+                out[-1] = HumanMessage(content=merged)
+            else:
+                out.append(msg)
+            i += 1
+            continue
+
+        # Orphaned ToolMessage outside a valid AIMessage(tool_calls) group
+        if isinstance(msg, ToolMessage):
+            i += 1
+            continue
+
+        # AIMessage (either tool_calls or plain text)
+        if isinstance(msg, AIMessage):
+            tool_calls = getattr(msg, "tool_calls", None) or []
+            if tool_calls:
+                j = i + 1
+                contiguous_tools: list[ToolMessage] = []
+                while j < n and isinstance(messages[j], ToolMessage):
+                    contiguous_tools.append(messages[j])
+                    j += 1
+
+                valid_prev = bool(out) and isinstance(out[-1], (HumanMessage, ToolMessage))
+
+                expected_ids = [str(tc.get("id", "")) for tc in tool_calls]
+                has_all_ids = all(bool(tid) for tid in expected_ids)
+
+                matched_tools: list[ToolMessage] = []
+                if valid_prev and contiguous_tools:
+                    if has_all_ids:
+                        expected_set = set(expected_ids)
+                        seen_ids: set[str] = set()
+                        for tm in contiguous_tools:
+                            tm_id = str(getattr(tm, "tool_call_id", "") or "")
+                            if tm_id in expected_set and tm_id not in seen_ids:
+                                matched_tools.append(tm)
+                                seen_ids.add(tm_id)
+                        pair_complete = seen_ids == expected_set
+                    else:
+                        matched_tools = contiguous_tools[: len(tool_calls)]
+                        pair_complete = len(matched_tools) >= len(tool_calls)
+                else:
+                    pair_complete = False
+
+                if valid_prev and pair_complete:
+                    out.append(msg)
+                    out.extend(matched_tools)
+                i = j
+                continue
+
+            # Plain AIMessage (no tool_calls)
+            txt = extract_text_content(msg.content)
+            if not txt:
+                i += 1
+                continue
+            if not out:
+                i += 1
+                continue
+            if isinstance(out[-1], AIMessage) and not (getattr(out[-1], "tool_calls", None) or []):
+                prev_txt = extract_text_content(out[-1].content)
+                merged = f"{prev_txt}\n\n{txt}" if prev_txt else txt
+                out[-1] = AIMessage(content=merged)
+            else:
+                out.append(msg)
+            i += 1
+            continue
+
+        if out:
+            out.append(msg)
+        i += 1
+
+    while out and not isinstance(out[0], HumanMessage):
+        out.pop(0)
+
+    return out
+
+
 def _invoke_with_rate_limit_retry(
     llm: Any,
     messages: list[BaseMessage],
@@ -244,7 +385,7 @@ def build_agent(
         except Exception:
             return {}
 
-        if fact and fact.upper() != "NONE" and not fact.upper().startswith("NONE"):
+        if fact and not _is_non_fact_response(fact):
             namespace = ("memories", user_id)
             existing = [
                 str(item.value.get("fact", "")).strip().lower()
@@ -278,9 +419,10 @@ def build_agent(
         if summary:
             sys_parts.append(f"Rolling summary of earlier conversation:\n{summary}")
 
+        sanitized_history = _sanitize_messages_for_gemini(list(state["messages"]))
         prompt_messages: list[BaseMessage] = [
             SystemMessage(content="\n\n".join(sys_parts)),
-            *state["messages"],
+            *sanitized_history,
         ]
         response = _invoke_with_rate_limit_retry(
             main_llm, prompt_messages, fallback_llms=main_fallbacks
@@ -291,14 +433,19 @@ def build_agent(
         prev_summary = (state.get("summary") or "").strip()
         msgs = state["messages"]
 
-        # Keep the last 2 messages, making sure we don't cut in the middle of a tool cycle
-        keep_count = 2
-        while keep_count < len(msgs) and isinstance(msgs[-keep_count], ToolMessage):
-            keep_count += 1
+        # Strict HumanMessage-boundary cut (Lab Section 7):
+        # Always keep the entire latest turn starting at the latest HumanMessage intact
+        # so remaining state ALWAYS starts with a HumanMessage and never splits a tool cycle.
+        last_human_idx = -1
+        for idx in range(len(msgs) - 1, -1, -1):
+            if isinstance(msgs[idx], HumanMessage):
+                last_human_idx = idx
+                break
 
-        to_summarize = msgs[:-keep_count] if len(msgs) > keep_count else []
-        if not to_summarize:
+        if last_human_idx <= 0:
             return {}
+
+        to_summarize = msgs[:last_human_idx]
 
         lines: list[str] = []
         if prev_summary:
@@ -356,8 +503,13 @@ def build_agent(
 
     db_file = Path(db_path)
     db_file.parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(str(db_file), check_same_thread=False)
+    conn = sqlite3.connect(str(db_file), check_same_thread=False, timeout=30.0)
+    try:
+        conn.execute("PRAGMA journal_mode=WAL;")
+    except Exception:
+        pass
     checkpointer = SqliteSaver(conn)
+    checkpointer.setup()
     mem_store = store if isinstance(store, InMemoryStore) else InMemoryStore()
 
     graph = builder.compile(checkpointer=checkpointer, store=mem_store)

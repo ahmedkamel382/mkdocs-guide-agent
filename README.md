@@ -23,7 +23,7 @@ An end-to-end **Agentic Multimodal Retrieval-Augmented Generation (RAG)** system
 ├── mkdocs_agent_demo.ipynb # Executed walkthrough notebook (17 cells, 0 errors, 3 inline PNGs)
 ├── api.py                  # Bonus 2A: FastAPI backend (/health, /chat, /trace/{thread_id})
 ├── app.py                  # Bonus 2B: Streamlit interactive chat UI with traces & inline screenshots
-├── tests/test_pipeline.py  # Automated pytest suite (8/8 passing)
+├── tests/test_pipeline.py  # Automated pytest suite (10/10 passing)
 ├── assets/
 │   ├── agent_graph.png     # Exported LangGraph architecture diagram
 │   └── indexed_img/        # Normalized PNG documentation screenshots (11 assets)
@@ -324,10 +324,10 @@ Implemented in `src/agent.py` + `src/tools.py`, following the full **Lab Section
 - **State Schema:** `class AgentState(MessagesState): summary: str`
 - **Nodes & Heterogeneous Model Routing:**
   - Supports heterogeneous model routing with automated startup probing and fallback (`outputs/runtime_models.json`), currently resolving both main and helper roles to `gemini-3.5-flash-lite` under free-tier API constraints.
-  - `remember` (helper model) — extracts lasting user facts into `InMemoryStore` under `("memories", user_id)` or skips on `NONE`.
-  - `agent` (main model, bound to `[search_mkdocs_docs, get_time]`) — injects `SYSTEM_PROMPT`, retrieved long-term facts, and rolling `summary`.
+  - `remember` (helper model) — extracts lasting user facts into `InMemoryStore` under `("memories", user_id)` with strict non-fact filtering (`NONE` / negative-phrasing guard).
+  - `agent` (main model, bound to `[search_mkdocs_docs, get_time]`) — injects `SYSTEM_PROMPT`, retrieved long-term facts, rolling `summary`, and applies defensive Gemini message-history sanitization (`_sanitize_messages_for_gemini`).
   - `tools` (`ToolNode([search_mkdocs_docs, get_time], handle_tool_errors=True)`).
-  - `summarize` (helper model) — triggers whenever `len(messages) > 8`, updates `summary`, and prunes older messages via `RemoveMessage`.
+  - `summarize` (helper model) — triggers whenever `len(messages) > 8`, updates `summary`, and prunes older turns strictly at the latest `HumanMessage` boundary via `RemoveMessage` so tool-call cycles are never split.
 - **Persistence:** `SqliteSaver` (`state_db/checkpoints.sqlite`) for thread-level checkpointing + `InMemoryStore` for cross-thread user memory.
 - **Trace Streaming:** `run_agent_turn` streams node updates (`stream_mode="updates"`) so every tool call, argument, and retrieved image is captured even when `summarize` prunes earlier messages within the same turn.
 
@@ -338,84 +338,52 @@ Implemented in `src/agent.py` + `src/tools.py`, following the full **Lab Section
 Full verbatim traces are recorded in [`outputs/d7_agent_traces.md`](outputs/d7_agent_traces.md). Summary and verbatim outputs from live execution:
 
 1. **Q1 (`Docs only — Verbatim Mandatory`) — [PASS]**
-   - **Tools Called:** `search_mkdocs_docs({"query": "nav navigation configuration adding pages"})` (`get_time` NOT called)
+   - **Tools Called:** `search_mkdocs_docs({"query": "nav navigation page configuration"})` (`get_time` NOT called)
    - **Verbatim Final Answer:**
 
      <details>
      <summary>View verbatim final answer (Q1)</summary>
 
-     To add a page to your navigation in MkDocs, you have two options depending on whether you want MkDocs to handle navigation automatically or if you want to define it manually in your `mkdocs.yml` file.
+     To add a page to your navigation, you can configure the `nav` setting in your `mkdocs.yml` file. 
 
-     Source: `user-guide/writing-your-docs.md` and `user-guide/configuration.md`
-
-     ---
-
-     ### Option 1: Automatic Navigation (Default)
-     By default, if you **do not** define a `nav` setting in your `mkdocs.yml`, MkDocs will automatically discover all Markdown files inside your documentation directory (set by `docs_dir`, which defaults to `docs/`) and sort them alphanumerically. 
-
-     To add a page in this mode, simply create a new `.md` file inside your `docs/` directory (e.g., `docs/contact.md`), and MkDocs will automatically include it in the site navigation.
-
-     ---
-
-     ### Option 2: Manual Navigation Configuration
-     If you want to control the order, grouping, and display titles of your pages, you can manually define the `nav` setting in your `mkdocs.yml` file.
-
-     All paths in the `nav` configuration must be relative to your `docs_dir`.
-
-     #### 1. Adding a simple page
-     ```yaml
-     nav:
-       - Home: index.md
-       - About: about.md
-       - Contact: contact.md
-     ```
-     *(Note: If you do not provide a custom title like `Contact: `, MkDocs will automatically infer the title from the page content or file name).*
-
-     #### 2. Creating sub-sections
-     You can nest pages under section titles to create multi-level navigation menus:
+     By default, if you do not define a `nav` option, MkDocs automatically discovers all Markdown files in your `docs_dir` and sorts them alphanumerically. However, to explicitly define your pages, use the `nav` key with paths relative to your `docs_dir` (source: `user-guide/configuration.md`, `user-guide/writing-your-docs.md`):
 
      ```yaml
      nav:
-       - Home: index.md
-       - User Guide:
-         - Writing your docs: writing-your-docs.md
-         - Styling your docs: styling-your-docs.md
-       - About:
-         - License: license.md
-         - Contact: contact.md
+       - Home: 'index.md'
+       - About: 'about.md'
+       - 'New Page': 'new-page.md'
      ```
 
-     #### 3. Adding external links
-     You can also mix external links into your navigation:
-
-     ```yaml
-     nav:
-       - Home: index.md
-       - About: about.md
-       - Issue Tracker: 'https://github.com/example/repo/issues'
-     ```
-
-     > **Note:** Any Markdown files that exist in your `docs/` directory but are *not* explicitly listed in a manual `nav` configuration will still be built and rendered into your site, but they will be "hidden" (they won't appear in the global navigation menu or have `previous`/`next` pagination links).
+     ### Key details:
+     * **Titles**: You can assign a custom title to a page (e.g., `'New Page': 'new-page.md'`) or just provide the filename if you want MkDocs to automatically determine the title from the document's headers or filename (e.g., `'about.md'`).
+     * **Sub-sections**: You can group pages into nested sections using indentation:
+       ```yaml
+       nav:
+         - Home: 'index.md'
+         - User Guide:
+           - 'Writing your docs': 'writing-your-docs.md'
+           - 'New Page': 'new-page.md'
+       ```
+     * **Unlisted pages**: Any Markdown file located inside your `docs_dir` that is *not* explicitly listed in `nav` will still be built and included in your site, but it will be "hidden" from the global navigation menu and the `previous`/`next` pagination links unless linked to directly.
 
      </details>
 
 2. **Q2 (`Docs only — Theming & Customization`) — [PASS]**
-   - **Tools Called:** `search_mkdocs_docs({"query": "custom_dir override template blocks customize theme"})`, `search_mkdocs_docs({"query": "custom_dir configuration theme mkdocs.yml"})`
-   - **Matched Images:** `assets/indexed_img/initial-layout.png` (`cosine = 0.4829`), `assets/indexed_img/readthedocs.png` (`cosine = 0.4793`)
+   - **Tools Called:** `search_mkdocs_docs({"query": "customizing your theme template blocks overrides custom_dir"})`, `search_mkdocs_docs({"query": "theme custom_dir configuration mkdocs.yml"})`
+   - **Matched Images:** `assets/indexed_img/readthedocs.png` (`cosine = 0.4935`), `assets/indexed_img/initial-layout.png` (`cosine = 0.4884`)
    - **Verbatim Final Answer:**
 
      <details>
      <summary>View verbatim final answer (Q2)</summary>
 
-     To customize a built-in theme or override template blocks in MkDocs, you use the `theme.custom_dir` configuration option. This allows you to override specific template files, override individual template blocks, or add custom assets (such as CSS, JavaScript, or images) without building a complete theme from scratch.
-
-     Source: `user-guide/customizing-your-theme.md`
+     To customize a built-in theme or override template blocks in MkDocs, you use the `theme.custom_dir` configuration option in your `mkdocs.yml` file. This allows you to override specific template files, override individual template blocks (such as the title, header, footer, or analytics), or add custom assets like CSS, JavaScript, and images without building an entire theme from scratch.
 
      ---
 
      ### Step 1: Create a Custom Directory
 
-     Create a directory next to your documentation (`docs_dir`) to hold your custom template overrides and assets (for example, named `custom_theme/`):
+     Create a directory next to your `docs_dir` (often named something like `custom_theme/`):
 
      ```bash
      mkdir custom_theme
@@ -423,21 +391,21 @@ Full verbatim traces are recorded in [`outputs/d7_agent_traces.md`](outputs/d7_a
 
      ### Step 2: Configure `mkdocs.yml`
 
-     Point your `mkdocs.yml` configuration file to your new custom directory using `theme.custom_dir`:
+     In your `mkdocs.yml`, set `theme.name` to your parent theme (e.g., `mkdocs` or `readthedocs`) and set `theme.custom_dir` to point to your new directory:
 
      ```yaml
      theme:
-       name: mkdocs  # or readthedocs, etc.
+       name: mkdocs
        custom_dir: custom_theme/
      ```
 
      ---
 
-     ### Overriding Template Blocks
+     ### Step 3: Overriding Template Blocks via `main.html`
 
-     Many built-in themes (such as `mkdocs` and `readthedocs`) implement parts of their layout inside Jinja template blocks. You can selectively override these blocks by creating a `main.html` file inside your `custom_dir`. 
+     The built-in themes implement many of their parts inside Jinja template blocks. You can individually override these blocks by creating a `main.html` file inside your `custom_dir`. 
 
-     Your replacement `main.html` must extend `base.html` from the parent theme. For example, to change the page title in the document head:
+     Your `main.html` **must** extend `base.html`. For example, to override the page title block (`htmltitle`), create `custom_theme/main.html` containing:
 
      ```django
      {% extends "base.html" %}
@@ -447,33 +415,34 @@ Full verbatim traces are recorded in [`outputs/d7_agent_traces.md`](outputs/d7_a
      {% endblock %}
      ```
 
-     #### Available Blocks in Built-In Themes (`mkdocs` / `readthedocs`)
-     You can override any of the following blocks as long as they are defined in the parent theme:
+     #### Available Template Blocks
+     The built-in `mkdocs` and `readthedocs` themes provide the following blocks that you can override:
 
-     * `site_meta`: Meta tags in the document head.
-     * `htmltitle`: Page title in the document head.
-     * `styles`: Link tags for stylesheets.
-     * `libs`: JavaScript libraries included in the page header.
-     * `scripts`: JavaScript scripts to execute after a page loads.
-     * `analytics`: Analytics scripts.
-     * `extrahead`: An empty block in the `<head>` for custom tags/scripts.
-     * `site_name`: Site name in the navigation bar.
-     * `site_nav`: Site navigation in the navigation bar.
-     * `search_button`: Search box in the navigation bar.
-     * `next_prev`: Next and previous buttons in the navigation bar.
-     * `repo`: Repository link in the navigation bar.
-     * `content`: Page content and table of contents.
-     * `footer`: Page footer.
+     * `site_meta`: Contains meta tags in the document head.
+     * `htmltitle`: Contains the page title in the document head.
+     * `styles`: Contains the link tags for stylesheets.
+     * `libs`: Contains the JavaScript libraries included in the page header.
+     * `scripts`: Contains JavaScript scripts which should execute after a page loads.
+     * `analytics`: Contains the analytics script.
+     * `extrahead`: An empty block in the `<head>` to insert custom tags/scripts/etc.
+     * `site_name`: Contains the site name in the navigation bar.
+     * `site_nav`: Contains the site navigation in the navigation bar.
+     * `search_button`: Contains the search box in the navigation bar.
+     * `next_prev`: Contains the next and previous buttons in the navigation bar.
+     * `repo`: Contains the repository link in the navigation bar.
+     * `content`: Contains the page content and table of contents for the page.
+     * `footer`: Contains the page footer.
 
      ---
 
-     ### Overriding Entire Files and Adding Assets
+     ### Overriding Entire Files
 
-     Any file placed inside your `custom_dir` that mirrors the directory structure of the parent theme will completely replace the parent file of the same name:
+     Any file in your `custom_dir` that shares the same name and directory structure as a file in the parent theme will completely replace it. 
 
-     * **Overriding Error Pages:** Add a file named `404.html` to `custom_theme/` to customize your "File Not Found" page.
-     * **Overriding Favicons:** Place a custom icon at `custom_theme/img/favicon.ico`.
-     * **Adding JavaScript/CSS:** Place custom asset files inside subdirectories like `custom_theme/js/` or `custom_theme/css/`.
+     * **To override a whole template** (such as the 404 error page): Add `404.html` directly into `custom_theme/`.
+     * **To override assets** (such as the favicon or custom JS): Mirror the parent theme's structure inside `custom_theme/` (e.g., placing a custom favicon at `custom_theme/img/favicon.ico`).
+
+     *(Source: `user-guide/customizing-your-theme.md`)*
 
      </details>
 
@@ -482,10 +451,10 @@ Full verbatim traces are recorded in [`outputs/d7_agent_traces.md`](outputs/d7_a
    - **Final Answer:** `Today's date is Sunday, December 13, 2026.`
 4. **Q4 (`Both tools — Verbatim Mandatory`) — [PASS]**
    - **Tools Called:** `get_time({"timezone": "UTC"})` **AND** `search_mkdocs_docs({"query": "copyright"})`
-   - **Final Answer:** Based on the official MkDocs documentation (*Source: `user-guide/configuration.md`*), you can set the `copyright` option in your `mkdocs.yml` file under the project information section. Using the current year (2026):
+   - **Final Answer:** According to `user-guide/configuration.md`, you can configure the `copyright` setting under the project information section of your `mkdocs.yml`. With the current year (**2026**), here is an example of how to add the `copyright` line:
 
      ```yaml
-     copyright: Copyright &copy; 2026, Your Name or Organization
+     copyright: Copyright &copy; 2026 Your Name
      ```
 
 5. **Q5 (`No tool — Verbatim Mandatory`) — [PASS]**
@@ -495,27 +464,27 @@ Full verbatim traces are recorded in [`outputs/d7_agent_traces.md`](outputs/d7_a
      <details>
      <summary>View verbatim final answer (Q5)</summary>
 
-     I am the **MkDocs Guide Agent**, your expert technical assistant for everything related to **MkDocs**, the static site generator. 
+     Hello! I am your MkDocs Guide Agent. I can help you with anything related to the MkDocs static site generator, including:
 
-     I can help you with:
-     - Configuring your `mkdocs.yml` (including `nav`, `theme`, `plugins`, `markdown_extensions`, and `copyright` settings with current dates).
-     - Writing and structuring your Markdown pages (admonitions, tabs, tables, code blocks, and more).
-     - Customizing your site's theme, styling, and template overrides (`custom_dir`).
-     - Running CLI commands for building, serving, and deploying your documentation.
+     - **Configuration (`mkdocs.yml`)**: Setting up `site_name`, `nav`, themes, plugins, extensions, and `copyright` lines.
+     - **Writing Content**: Markdown extensions, code highlights, admonitions, and structuring your documentation pages.
+     - **Themes & Customization**: Choosing and configuring built-in themes (like `material` or `mkdocs`), overriding templates, and adding custom CSS/JS.
+     - **CLI Commands**: Installing, building, serving, and deploying your documentation.
+     - **Date & Time Queries**: Getting the current date, time, or year (for things like copyright notices) across various global time zones.
 
-     How can I help you set up or manage your MkDocs project today?
+     Whenever you need help, just ask!
 
      </details>
 
 6. **Q6 (`Bonus 1 — Multimodal Image Search`) — [PASS]**
-   - **Tools Called:** `search_mkdocs_docs({"query": "initial site layout screenshot"})`, `search_mkdocs_docs({"query": "getting started layout initial site"})`
-   - **Matched Images:** `assets/indexed_img/multipage.png` (`cosine = 0.4262`), `assets/indexed_img/search.png` (`cosine = 0.4258`)
+   - **Tools Called:** `search_mkdocs_docs({"query": "initial site layout screenshot new project mkdocs"})`
+   - **Matched Images:** `assets/indexed_img/screenshot.png` (`cosine = 0.5506`), `assets/indexed_img/readthedocs.png` (`cosine = 0.5449`)
    - **Verbatim Final Answer:**
 
      <details>
      <summary>View verbatim final answer (Q6)</summary>
 
-     According to the MkDocs documentation (`user-guide/writing-your-docs.md`), the simplest initial project file layout consists of an `mkdocs.yml` configuration file and a `docs/` directory containing at least an `index.md` homepage:
+     According to the MkDocs user guide, the simplest initial project layout consists of an `mkdocs.yml` configuration file and a `docs/` directory containing your project homepage (`index.md`):
 
      ```text
      mkdocs.yml
@@ -523,32 +492,19 @@ Full verbatim traces are recorded in [`outputs/d7_agent_traces.md`](outputs/d7_a
          index.md
      ```
 
-     As your project grows into a multi-page site, your documentation directory can contain multiple Markdown files (and subdirectories):
+     *(Source: `user-guide/writing-your-docs.md`)*
 
-     ```text
-     mkdocs.yml
-     docs/
-         index.md
-         about.md
-         getting-started.md
-         user-guide/
-             writing-your-docs.md
-             styling-your-docs.md
-     ```
+     Here is the screenshot of the default MkDocs live server rendering the initial site layout:
 
-     ---
+     ![Screenshot; The MkDocs live server](assets/indexed_img/screenshot.png)
 
-     ### Relevant Documentation Screenshot
-
-     Here is a view of a rendered multi-page MkDocs site layout (`assets/indexed_img/multipage.png`):
-
-     ![Screenshot](assets/indexed_img/multipage.png)
+     *(Source: `user-guide/writing-your-docs.md`, `getting-started.md`)*
 
      </details>
 
 7. **Q7 (`Cross-Thread Long-Term Memory + Tool Chaining`) — [PASS]**
    - **Turn 1 (`thread_id="mem-1"`, `user_id="ahmed"`):** `0` tool calls · `remember` node persisted `["User lives in Cairo and is building an MkDocs documentation site."]`.
-   - **Turn 2 (`thread_id="mem-2"`, `user_id="ahmed"`):** On a brand-new thread, recalled Cairo from `InMemoryStore` and invoked `get_time({"timezone": "Africa/Cairo"})` → `It is currently **13:48 EET** on Sunday, December 13, 2026, in Cairo.`
+   - **Turn 2 (`thread_id="mem-2"`, `user_id="ahmed"`):** On a brand-new thread, recalled Cairo from `InMemoryStore` and invoked `get_time({"timezone": "Africa/Cairo"})` → `It is currently 9:35 PM EET on Sunday, December 13, 2026, in Cairo.`
 
 ---
 
@@ -586,4 +542,4 @@ All files in `mkdocs/docs/img/` were normalized OS-portably (zero native `cairo`
 - **Ingestion (Quality Gate 1):** `136` text chunks (`0` unclosed code fences), `11` indexed images, mean L2 norm `1.000000`, `cos == dot == L2` top-5 identical.
 - **Agent Evaluation (`evaluate.py`):** **`7/7` gates PASSED** (all 4 verbatim mandatory routing questions + theming + multimodal screenshot + cross-thread memory).
 - **Demo Notebook (`mkdocs_agent_demo.ipynb`):** `17` cells (`9` code cells), all executed cleanly with **0 errors** and **3 inline PNG outputs** saved for GitHub rendering.
-- **Automated Test Suite (`pytest -v tests/test_pipeline.py`):** **`8/8` tests PASSED** (cleaning + autolink double-space check, chunking, Vector DB cosine/norms/multimodal, tools, notebook integrity, FastAPI `TestClient`, Streamlit `AppTest`).
+- **Automated Test Suite (`pytest -v tests/test_pipeline.py`):** **`10/10` tests PASSED** (cleaning + autolink double-space check, chunking, Vector DB cosine/norms/multimodal, tools + empty/invalid input guards, Gemini message-history sanitization & non-fact filter, multi-turn summarization with tool calls, notebook integrity, FastAPI `TestClient`, Streamlit `AppTest`).

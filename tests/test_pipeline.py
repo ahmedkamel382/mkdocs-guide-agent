@@ -7,11 +7,18 @@ from pathlib import Path
 import nbformat
 import numpy as np
 from fastapi.testclient import TestClient
+from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 
+from src.agent import (
+    _is_non_fact_response,
+    _sanitize_messages_for_gemini,
+    build_agent,
+    run_agent_turn,
+)
 from src.chunking import chunk_markdown_document, has_unclosed_code_fence
 from src.cleaning import clean_markdown_for_embedding
 from src.config import PROJECT_ROOT
-from src.tools import get_time, search_mkdocs_docs
+from src.tools import get_time, retrieve_mkdocs_context, search_mkdocs_docs
 from src.vectordb import MkDocsVectorDB
 
 
@@ -123,12 +130,130 @@ def test_tools_get_time_and_search_docs() -> None:
     assert "Timezone: UTC" in utc_out
     assert "Year:" in utc_out
 
+    empty_tz = get_time.invoke({"timezone": ""})
+    assert "Timezone: UTC" in empty_tz
+
+    local_tz = get_time.invoke({"timezone": "local"})
+    assert "Timezone: UTC" in local_tz
+
     bad_tz = get_time.invoke({"timezone": "Invalid/Mars_City"})
     assert "Error" in bad_tz or "Unknown timezone" in bad_tz
+
+    path_tz = get_time.invoke({"timezone": "/UTC"})
+    assert "Error" in path_tz or "Unknown timezone" in path_tz
+
+    empty_docs = search_mkdocs_docs.invoke({"query": "   "})
+    assert "Error" in empty_docs
+
+    empty_ret = retrieve_mkdocs_context("   ")
+    assert empty_ret["text_hits"] == [] and empty_ret["image_hits"] == []
 
     docs_out = search_mkdocs_docs.invoke({"query": "navigation"})
     assert "[Retrieved MkDocs Documentation Chunks]" in docs_out
     assert "nav" in docs_out.lower()
+
+
+def test_sanitize_messages_for_gemini_and_non_fact_filter() -> None:
+    # 1. Leading AIMessage(tool_calls) + ToolMessage + AIMessage dropped before HumanMessage
+    case_leading = [
+        AIMessage(content="", tool_calls=[{"name": "get_time", "args": {"timezone": "UTC"}, "id": "tc1"}]),
+        ToolMessage(content="Timezone: UTC", tool_call_id="tc1", name="get_time"),
+        AIMessage(content="ok"),
+        HumanMessage(content="What time is it?"),
+    ]
+    san_leading = _sanitize_messages_for_gemini(case_leading)
+    assert len(san_leading) == 1
+    assert isinstance(san_leading[0], HumanMessage)
+    assert san_leading[0].content == "What time is it?"
+
+    # 2. Dangling AIMessage(tool_calls) followed directly by HumanMessage (crashed tool turn)
+    case_dangling = [
+        HumanMessage(content="First"),
+        AIMessage(content="", tool_calls=[{"name": "get_time", "args": {"timezone": "UTC"}, "id": "tc2"}]),
+        HumanMessage(content="Retry"),
+    ]
+    san_dangling = _sanitize_messages_for_gemini(case_dangling)
+    assert len(san_dangling) == 1
+    assert isinstance(san_dangling[0], HumanMessage)
+    assert "First" in san_dangling[0].content and "Retry" in san_dangling[0].content
+
+    # 3. Orphaned ToolMessage dropped
+    case_orphan = [
+        HumanMessage(content="Hello"),
+        ToolMessage(content="orphan", tool_call_id="bad-id", name="get_time"),
+        AIMessage(content="Hi there!"),
+    ]
+    san_orphan = _sanitize_messages_for_gemini(case_orphan)
+    assert [m.__class__.__name__ for m in san_orphan] == ["HumanMessage", "AIMessage"]
+
+    # 4. AIMessage(tool_calls) immediately after plain AIMessage + empty AIMessage dropped
+    case_invalid_tc = [
+        HumanMessage(content="Hi"),
+        AIMessage(content="Hello!"),
+        AIMessage(content="", tool_calls=[{"name": "get_time", "args": {"timezone": "UTC"}, "id": "tc3"}]),
+        ToolMessage(content="Timezone: UTC", tool_call_id="tc3", name="get_time"),
+        AIMessage(content=""),
+        HumanMessage(content="Next"),
+    ]
+    san_invalid_tc = _sanitize_messages_for_gemini(case_invalid_tc)
+    assert [m.__class__.__name__ for m in san_invalid_tc] == ["HumanMessage", "AIMessage", "HumanMessage"]
+
+    # 5. Valid tool-call cycle preserved intact
+    case_valid = [
+        HumanMessage(content="What time is it?"),
+        AIMessage(content="", tool_calls=[{"name": "get_time", "args": {"timezone": "UTC"}, "id": "tc4"}]),
+        ToolMessage(content="Timezone: UTC | Year: 2026", tool_call_id="tc4", name="get_time"),
+        AIMessage(content="It is UTC."),
+        HumanMessage(content="Thanks"),
+    ]
+    san_valid = _sanitize_messages_for_gemini(case_valid)
+    assert len(san_valid) == 5
+    assert isinstance(san_valid[0], HumanMessage)
+    assert isinstance(san_valid[1], AIMessage) and san_valid[1].tool_calls
+    assert isinstance(san_valid[2], ToolMessage)
+
+    # 6. remember_node non-fact filtering
+    for non_fact in (
+        "",
+        "NONE",
+        "None.",
+        "No personal facts found.",
+        "No lasting personal facts in this message.",
+        "The message does not contain any personal facts.",
+    ):
+        assert _is_non_fact_response(non_fact)
+    assert not _is_non_fact_response("User lives in Cairo and is building an MkDocs site.")
+
+
+def test_multi_turn_summarization_with_tool_calls(tmp_path: Path) -> None:
+    db_path = tmp_path / "summary_test.sqlite"
+    graph, store, conn = build_agent(db_path=db_path)
+    try:
+        tid = "pytest-summary-thread"
+        uid = "pytest-summary-user"
+        prompts = [
+            "Hi, what can you help me with?",
+            "How do I add a page to the navigation?",
+            "What's today's date?",
+            "Give me the copyright line for my mkdocs.yml with the current year.",
+            "What time is it?",
+        ]
+        summary_seen = False
+        for prompt in prompts:
+            trace = run_agent_turn(graph, store, prompt, thread_id=tid, user_id=uid)
+            assert trace["answer"], f"Empty answer on prompt: {prompt}"
+            snap = graph.get_state({"configurable": {"thread_id": tid}})
+            msgs = snap.values.get("messages", []) if snap and snap.values else []
+            assert msgs, "Checkpoint messages should not be empty"
+            assert isinstance(
+                msgs[0], HumanMessage
+            ), f"State must start with HumanMessage after pruning, got {msgs[0].__class__.__name__}"
+            if (trace.get("summary") or "").strip():
+                summary_seen = True
+
+        assert summary_seen, "Expected summarize_node to populate summary after >8 messages"
+    finally:
+        conn.close()
 
 
 def test_notebook_integrity_and_executed_outputs() -> None:
@@ -165,6 +290,16 @@ def test_fastapi_endpoints() -> None:
         assert body["vectordb"]["text_chunks"] > 50
         assert body["vectordb"]["indexed_images"] >= 5
 
+        r_blank = client.post(
+            "/chat",
+            json={
+                "message": "   ",
+                "thread_id": "pytest-api-thread",
+                "user_id": "pytest-user",
+            },
+        )
+        assert r_blank.status_code == 422
+
         r_chat = client.post(
             "/chat",
             json={
@@ -184,10 +319,29 @@ def test_fastapi_endpoints() -> None:
         assert trace_body["thread_id"] == "pytest-api-thread"
         assert len(trace_body["messages"]) >= 2
 
+        r_missing = client.get("/trace/pytest-nonexistent-thread")
+        assert r_missing.status_code == 200
+        missing_body = r_missing.json()
+        assert missing_body["thread_id"] == "pytest-nonexistent-thread"
+        assert missing_body["messages"] == []
+
 
 def test_streamlit_app_renders_cleanly() -> None:
     from streamlit.testing.v1 import AppTest
 
-    at = AppTest.from_file(str(Path(PROJECT_ROOT / "app.py")), default_timeout=60)
-    at.run(timeout=60)
+    at = AppTest.from_file(str(Path(PROJECT_ROOT / "app.py")), default_timeout=120)
+    at.run(timeout=120)
     assert not at.exception, f"Streamlit app raised exception: {at.exception}"
+
+    # Verify New Thread button switches thread_id cleanly
+    initial_tid = at.session_state["thread_id"]
+    new_thread_btn = [b for b in at.sidebar.button if b.label == "New Thread"][0]
+    new_thread_btn.click().run(timeout=120)
+    assert not at.exception, f"New Thread click raised exception: {at.exception}"
+    assert at.session_state["thread_id"] != initial_tid
+
+    # Verify Quick-Test Q3 executes cleanly with no st.error
+    q3_btn = [b for b in at.sidebar.button if "Q3:" in b.label][0]
+    q3_btn.click().run(timeout=120)
+    assert not at.exception, f"Quick-Test Q3 raised exception: {at.exception}"
+    assert not at.error, f"Quick-Test Q3 rendered st.error: {[e.value for e in at.error]}"

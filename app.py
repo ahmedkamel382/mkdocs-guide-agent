@@ -65,17 +65,27 @@ def _render_trace_and_images(entry: dict[str, Any]) -> None:
             st.info("No tools called on this turn (direct response).")
 
     if images:
-        st.markdown("**Retrieved Documentation Screenshots:**")
-        cols = st.columns(min(len(images), 2))
-        for idx, img in enumerate(images):
-            img_abs = PROJECT_ROOT / img["image_path"]
-            if img_abs.exists():
+        valid_images: list[tuple[dict[str, Any], Path]] = []
+        for img in images:
+            img_rel = str(img.get("image_path") or "").strip()
+            if not img_rel:
+                continue
+            img_abs = Path(img_rel)
+            if not img_abs.is_absolute():
+                img_abs = PROJECT_ROOT / img_abs
+            if img_abs.exists() and img_abs.is_file():
+                valid_images.append((img, img_abs))
+
+        if valid_images:
+            st.markdown("**Retrieved Documentation Screenshots:**")
+            cols = st.columns(min(len(valid_images), 2))
+            for idx, (img, img_abs) in enumerate(valid_images):
                 with cols[idx % len(cols)]:
                     caption = (
-                        f"{img['source']} — {img.get('alt_text', '')} "
-                        f"(cosine={img.get('similarity', 0.0):.4f})"
+                        f"{img.get('source', img_abs.name)} — {img.get('alt_text', '')} "
+                        f"(cosine={float(img.get('similarity', 0.0)):.4f})"
                     )
-                    st.image(str(img_abs), caption=caption, use_container_width=True)
+                    st.image(str(img_abs), caption=caption, width="stretch")
 
 
 def main() -> None:
@@ -97,7 +107,7 @@ def main() -> None:
         st.session_state.thread_id = st.text_input(
             "Thread ID (SQLite Checkpoint)", value=st.session_state.thread_id
         )
-        if st.button("New Thread", use_container_width=True):
+        if st.button("New Thread", width="stretch"):
             st.session_state.thread_id = f"thread-{uuid.uuid4().hex[:6]}"
             st.rerun()
 
@@ -143,7 +153,7 @@ def main() -> None:
             ),
         ]
         for label, prompt_text in quick_prompts:
-            if st.button(label, use_container_width=True):
+            if st.button(label, width="stretch"):
                 st.session_state.pending_prompt = prompt_text
 
     tid = st.session_state.thread_id.strip() or "default"
@@ -156,33 +166,40 @@ def main() -> None:
                 _render_trace_and_images(msg)
 
     user_input = st.chat_input("Ask about MkDocs configuration, themes, screenshots, or time...")
-    active_prompt = user_input or st.session_state.pending_prompt
+    active_prompt = (user_input or st.session_state.pending_prompt or "").strip()
     if st.session_state.pending_prompt:
         st.session_state.pending_prompt = None
 
     if active_prompt:
-        history.append({"role": "user", "content": active_prompt})
         with st.chat_message("user"):
             st.markdown(active_prompt)
 
         with st.chat_message("assistant"):
-            with st.spinner("Thinking & retrieving from MkDocs knowledge base..."):
-                trace = run_agent_turn(
-                    graph=graph,
-                    store=store,
-                    message=active_prompt,
-                    thread_id=tid,
-                    user_id=uid,
+            try:
+                with st.spinner("Thinking & retrieving from MkDocs knowledge base..."):
+                    trace = run_agent_turn(
+                        graph=graph,
+                        store=store,
+                        message=active_prompt,
+                        thread_id=tid,
+                        user_id=uid,
+                    )
+            except Exception as exc:
+                st.error(
+                    f"Unable to complete your request: {exc}\n\n"
+                    "Try clicking **New Thread** in the sidebar or re-sending your question."
                 )
-            st.markdown(trace["answer"])
+                return
+
             assistant_entry = {
                 "role": "assistant",
                 "content": trace["answer"],
                 "tool_calls": trace["tool_calls"],
                 "retrieved_images": trace["retrieved_images"],
             }
-            _render_trace_and_images(assistant_entry)
+            history.append({"role": "user", "content": active_prompt})
             history.append(assistant_entry)
+            st.rerun()
 
 
 if __name__ == "__main__":
