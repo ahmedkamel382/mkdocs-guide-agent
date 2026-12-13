@@ -51,7 +51,7 @@ STRICT TOOL ROUTING RULES:
 GROUNDING & FORMATTING RULES:
 - Cite the exact MkDocs source file(s) returned by `search_mkdocs_docs` (e.g., `user-guide/configuration.md`, `user-guide/writing-your-docs.md`, `user-guide/customizing-your-theme.md`).
 - Preserve exact YAML indentation and CLI syntax from the retrieved documentation chunks.
-- When `search_mkdocs_docs` returns `[Relevant Documentation Images]` that visually match the user's question (e.g., layout screenshots or theme previews), reference ONLY the exact `source` and `image_path` returned in that tool output — NEVER invent or guess an `image_path` not present in the tool output.
+- Whenever referencing or displaying a documentation screenshot, ALWAYS cite/use the verified local path (`assets/indexed_img/<filename>`) from `[Relevant Documentation Images]` — NEVER emit broken relative Markdown paths like `../../img/...` or `../img/...` copied from raw documentation chunks, and NEVER invent or guess an `image_path` not present in the tool output.
 - Be accurate, clear, and concise."""
 
 REMEMBER_PROMPT = """Extract any lasting personal facts about the user from their latest message (such as their name, city/country/timezone where they live, role, preferences, or ongoing project).

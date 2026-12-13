@@ -30,8 +30,8 @@ _HTML_IMG_ALT_RE = re.compile(
     re.IGNORECASE,
 )
 
-# Angle-bracket autolinks <https://...>
-_AUTOLINK_RE = re.compile(r"<https?://[^>]+>", re.IGNORECASE)
+# Angle-bracket autolinks <https://...> or <mailto:...>
+_AUTOLINK_RE = re.compile(r"<(?:https?://|mailto:)[^>]+>", re.IGNORECASE)
 
 # Raw HTML tags (opening, closing, self-closing).
 _HTML_TAG_RE = re.compile(r"</?[a-zA-Z][a-zA-Z0-9:-]*(?:\s+[^<>]*?)?/?>")
@@ -184,9 +184,20 @@ def clean_markdown_for_embedding(raw_md: str) -> str:
     # 9. Remove Markdown attribute lists {: #id .class }.
     text = _ATTR_LIST_RE.sub("", text)
 
-    # 10. Clean up trailing spaces and collapse excessive blank lines.
-    lines = [line.rstrip() for line in text.splitlines()]
-    text = "\n".join(lines)
+    # 10. Clean up trailing spaces, collapse accidental mid-line double spaces
+    #     left by inline URL/tag removal (preserving leading indentation), and
+    #     collapse excessive blank lines.
+    cleaned_lines: list[str] = []
+    for line in text.splitlines():
+        stripped_right = line.rstrip()
+        m_indent = re.match(r"^([ \t]*)(.*)$", stripped_right)
+        if m_indent:
+            indent, body = m_indent.group(1), m_indent.group(2)
+            body = re.sub(r" {2,}", " ", body)
+            cleaned_lines.append(f"{indent}{body}")
+        else:
+            cleaned_lines.append(stripped_right)
+    text = "\n".join(cleaned_lines)
     text = re.sub(r"\n{3,}", "\n\n", text).strip()
 
     # 11. Restore inline code spans and fenced code blocks untouched.

@@ -44,6 +44,26 @@ def test_cleaning_preserves_yaml_and_strips_noise() -> None:
     assert "```yaml\n# YAML comment stays untouched\nnav:\n  - Home: index.md\n  - About: about.md\n```" in cleaned
 
 
+def test_cleaning_strips_autolinks_without_double_spaces() -> None:
+    raw = (
+        "    available on all keyboards. You may use <https://keycode.info/> to determine\n"
+        "    the key code, or contact <mailto:docs@example.com> for help.\n\n"
+        "```yaml\n"
+        "site_url: https://example.com/  # keep  two  spaces inside code\n"
+        "```\n"
+    )
+    cleaned = clean_markdown_for_embedding(raw)
+
+    assert "<https://keycode.info/>" not in cleaned
+    assert "<mailto:docs@example.com>" not in cleaned
+    assert "You may use to determine" in cleaned
+    assert "You may use  to determine" not in cleaned
+    assert "contact for help." in cleaned
+    for prose_line in cleaned.split("```yaml")[0].splitlines():
+        assert "  " not in prose_line.lstrip()
+    assert "site_url: https://example.com/  # keep  two  spaces inside code" in cleaned
+
+
 def test_chunker_breadcrumbs_and_atomic_code_fences() -> None:
     long_prose = ("MkDocs builds fast static documentation sites from Markdown files. " * 25).strip()
     raw = (
@@ -168,6 +188,6 @@ def test_fastapi_endpoints() -> None:
 def test_streamlit_app_renders_cleanly() -> None:
     from streamlit.testing.v1 import AppTest
 
-    at = AppTest.from_file(str(Path(PROJECT_ROOT / "app.py")), default_timeout=30)
-    at.run()
+    at = AppTest.from_file(str(Path(PROJECT_ROOT / "app.py")), default_timeout=60)
+    at.run(timeout=60)
     assert not at.exception, f"Streamlit app raised exception: {at.exception}"

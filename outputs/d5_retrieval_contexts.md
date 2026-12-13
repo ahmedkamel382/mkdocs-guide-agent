@@ -1,6 +1,6 @@
 # Deliverable 5 — Raw Vector DB Retrieval Contexts
 
-Collection: `mkdocs_multimodal` | Metric: `hnsw:space="cosine"` | Image threshold: `min_sim >= 0.4`
+Collection: `mkdocs_multimodal` | Metric: `hnsw:space="cosine"` | Image threshold: `min_sim >= 0.42`
 
 ## Q1 (Docs only — Verbatim Mandatory)
 **Query:** `How do I add a page to the navigation?`
@@ -67,7 +67,6 @@ if no title is defined within the file, of the file name. To override the tit
 
 ### Matched Cross-Modal Images (`docs/img/`)
 - **1. `img/multipage.png`** (`assets/indexed_img/multipage.png`) — alt: "Screenshot" | referenced in: `getting-started.md` | cosine = `0.4228`
-- **2. `img/screenshot.png`** (`assets/indexed_img/screenshot.png`) — alt: "Screenshot; The MkDocs live server" | referenced in: `user-guide/writing-your-docs.md, getting-started.md` | cosine = `0.4053`
 
 ## Q2 (Docs only — Theming & Customization)
 **Query:** `How do I customize a built-in theme or override template blocks in MkDocs?`
@@ -152,7 +151,7 @@ Some Markdown extensions can benefit from knowing the path of the Markdown file 
 ... [truncated for report readability]
 ````
 
-**3. `user-guide/configuration.md`** — `Configuration > Live Reloading > use_directory_urls` (cosine = `0.5357`)
+**3. `user-guide/configuration.md`** — `Configuration > Live Reloading > use_directory_urls` (cosine = `0.5455`)
 ````markdown
 [Configuration > Live Reloading > use_directory_urls]
 `false` when:
@@ -171,7 +170,7 @@ inde
 ... [truncated for report readability]
 ````
 
-**4. `user-guide/writing-your-docs.md`** — `Writing your docs > Writing with Markdown > Meta-Data` (cosine = `0.5319`)
+**4. `user-guide/writing-your-docs.md`** — `Writing your docs > Writing with Markdown > Meta-Data` (cosine = `0.5354`)
 ````markdown
 [Writing your docs > Writing with Markdown > Meta-Data]
 ### Meta-Data
@@ -185,7 +184,7 @@ are passed by MkDocs to the page template. Therefore, if a theme incl
 ````
 
 ### Matched Cross-Modal Images (`docs/img/`)
-- *None above `min_sim = 0.4`*
+- *None above `min_sim = 0.42`*
 
 ## Q4 (Both tools — Verbatim Mandatory)
 **Query:** `Give me the `copyright` line for my mkdocs.yml with the current year.`
@@ -242,7 +241,7 @@ automatically created by discovering all the Markdown files in the
 ````
 
 ### Matched Cross-Modal Images (`docs/img/`)
-- **1. `img/mkdocs_theme_dark_mode.png`** (`assets/indexed_img/mkdocs_theme_dark_mode.png`) — alt: "MkDocs theme in dark mode" | referenced in: `user-guide/choosing-your-theme.md` | cosine = `0.4024`
+- *None above `min_sim = 0.42`*
 
 ## Q5 (No tool — Verbatim Mandatory)
 **Query:** `Hi, what can you help me with?`
@@ -288,21 +287,20 @@ How to layout and write your Markdown source files.
 ---
 ````
 
-**4. `user-guide/choosing-your-theme.md`** — `Choosing your Theme > mkdocs` (cosine = `0.5822`)
+**4. `user-guide/configuration.md`** — `Configuration > Introduction` (cosine = `0.5809`)
 ````markdown
-[Choosing your Theme > mkdocs]
-**`analytics`**: Defines configuration options for an analytics service.
-    Currently, only Google Analytics v4 is supported via the `gtag` option.
+[Configuration > Introduction]
+## Introduction
 
-*   **`gtag`**: To enable Google Analytics, set to a Google Analytics v4
-    tracking ID, which uses the `G-` format. See Google's documentation to
-    [Set up Analytics for a website and/or app (GA4)][setup-GA4] or to
-    [Upgrade to a Google Analytics 4 property][upg
-... [truncated for report readability]
+Project settings are configured by default using a YAML configuration file in
+the project directory named `mkdocs.yml`. You can specify another path for it
+by using the `-f`/`--config-file` option (see `mkdocs build --help`).
+
+At a minimum, this configuration file must contain the `site_name`. All other settings are optional.
 ````
 
 ### Matched Cross-Modal Images (`docs/img/`)
-- *None above `min_sim = 0.4`*
+- *None above `min_sim = 0.42`*
 
 ## Q6 (Bonus 1 — Multimodal Image Search)
 **Query:** `What does the default MkDocs initial site layout look like? Show me any relevant screenshot from the docs.`
@@ -365,7 +363,7 @@ You ca
 ... [truncated for report readability]
 ````
 
-**4. `user-guide/choosing-your-theme.md`** — `Choosing your Theme > mkdocs` (cosine = `0.7064`)
+**4. `user-guide/choosing-your-theme.md`** — `Choosing your Theme > mkdocs` (cosine = `0.7065`)
 ````markdown
 [Choosing your Theme > mkdocs]
 ## mkdocs

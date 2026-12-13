@@ -13,9 +13,9 @@ from src.embeddings import GeminiMultimodalEmbedder
 from src.vectordb import MkDocsVectorDB
 
 # Empirically calibrated cross-modal cosine threshold for gemini-embedding-2 (768-d):
-# Captures both short keyword screenshot queries (~0.42+) and full MkDocs visual
-# queries (~0.51+) while filtering low-similarity non-visual matches.
-IMAGE_MIN_SIM: float = 0.40
+# Filters unrelated text->image noise (<= 0.41) while retaining genuine visual
+# screenshot matches (>= 0.42).
+IMAGE_MIN_SIM: float = 0.42
 
 
 @lru_cache(maxsize=1)
@@ -72,6 +72,10 @@ def format_retrieval_for_llm(retrieval: dict[str, Any]) -> str:
 
     if image_hits:
         lines.append("\n[Relevant Documentation Images]")
+        lines.append(
+            "(Use ONLY these verified `assets/indexed_img/...` paths when citing "
+            "or displaying screenshots; NEVER emit relative `../img/` or `../../img/` paths.)"
+        )
         for i, img in enumerate(image_hits, start=1):
             lines.append(
                 f"- Image {i}: source={img['source']} | image_path={img['image_path']} | "
